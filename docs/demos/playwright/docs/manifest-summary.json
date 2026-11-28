@@ -1,0 +1,14 @@
+{
+  "name": "Fast and reliable end-to-end testing for modern web apps — Live Product Tour",
+  "generatedAt": "2026-11-28T11:26:11.361Z",
+  "steps": [
+    {
+      "index": 1,
+      "id": "hero-headline",
+      "title": "Playwright enables reliable web automation for testin...",
+      "description": "Core Value Proposition captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div > div:nth-of-type(2) > header > div > h1",
+      "image": "assets/step-01-hero-headline.png"
+    }
+  ]
+}

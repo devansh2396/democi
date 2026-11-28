@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0",
+  "generator": "democi@0.1.0",
+  "name": "Fast and reliable end-to-end testing for modern web apps — Live Product Tour",
+  "description": "Auto-captured from https://playwright.dev/ via DemoCI",
+  "generatedAt": "2026-11-28T11:26:11.361Z",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "hideWatermark": false,
+  "cta": {
+    "label": "Wire Into Your CI Free",
+    "url": "https://devansh2396.github.io/democi/",
+    "captureEmail": false,
+    "webhookUrl": null
+  },
+  "steps": [
+    {
+      "index": 1,
+      "id": "hero-headline",
+      "title": "Playwright enables reliable web automation for testin...",
+      "description": "Core Value Proposition captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div > div:nth-of-type(2) > header > div > h1",
+      "action": "observe",
+      "url": "https://playwright.dev/",
+      "screenshot": "assets/step-01-hero-headline.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 86,
+        "y": 140,
+        "width": 1108,
+        "height": 225,
+        "cx": 640,
+        "cy": 252.5,
+        "normX": 0.0671875,
+        "normY": 0.175,
+        "normW": 0.865625,
+        "normH": 0.28125,
+        "normCx": 0.5,
+        "normCy": 0.315625,
+        "zoom": 1.32,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    }
+  ]
+}
