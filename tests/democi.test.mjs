@@ -205,7 +205,17 @@ steps:
     const mp4Stat = await fs.stat(mp4Path);
     assert.ok(mp4Stat.size > 20000);
 
-    const ffprobeBin = process.env.FFPROBE_PATH || '/opt/homebrew/bin/ffprobe';
+    let ffprobeBin = null;
+    for (const candidate of [process.env.FFPROBE_PATH, 'ffprobe', '/opt/homebrew/bin/ffprobe', '/usr/local/bin/ffprobe'].filter(Boolean)) {
+      try {
+        await execFileAsync(candidate, ['-version'], { timeout: 4000 });
+        ffprobeBin = candidate;
+        break;
+      } catch {
+        // try next candidate
+      }
+    }
+    assert.ok(ffprobeBin, 'ffprobe binary not found in PATH or Homebrew paths');
     const { stdout } = await execFileAsync(ffprobeBin, [
       '-v', 'quiet',
       '-print_format', 'json',

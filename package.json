@@ -5,7 +5,7 @@
   "type": "module",
   "main": "./src/index.mjs",
   "bin": {
-    "democi": "./bin/democi.mjs"
+    "democi": "bin/democi.mjs"
   },
   "files": [
     "bin/",
@@ -40,7 +40,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/devansh2396/democi.git"
+    "url": "git+https://github.com/devansh2396/democi.git"
   },
   "homepage": "https://devansh2396.github.io/democi/"
 }
