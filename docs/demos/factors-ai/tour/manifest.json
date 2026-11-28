@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "1.0",
+  "generator": "democi@0.1.0",
+  "name": "Factors.ai — Live Product Tour",
+  "description": "Auto-captured from https://factors.ai/ via DemoCI",
+  "generatedAt": "2026-11-28T13:19:51.447Z",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "hideWatermark": false,
+  "cta": {
+    "label": "Wire Into Your CI Free",
+    "url": "https://devansh2396.github.io/democi/",
+    "captureEmail": false,
+    "webhookUrl": null
+  },
+  "steps": [
+    {
+      "index": 1,
+      "id": "navigation-bar",
+      "title": "Products Solutions Customers Resources Pricing",
+      "description": "Product Navigation & Key Workflows captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div > div:nth-of-type(1) > nav",
+      "action": "observe",
+      "url": "https://www.factors.ai/",
+      "screenshot": "assets/step-01-navigation-bar.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 158.38,
+        "y": 74.75,
+        "width": 541.55,
+        "height": 46.5,
+        "cx": 429.15,
+        "cy": 98,
+        "normX": 0.12373046875,
+        "normY": 0.0934375,
+        "normW": 0.42308349609375,
+        "normH": 0.058125,
+        "normCx": 0.335272216796875,
+        "normCy": 0.1225,
+        "zoom": 1.3,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 2,
+      "id": "primary-cta",
+      "title": "Preferences",
+      "description": "Primary Hero Call-to-Action captured directly from live rendered DOM state via DemoCI.",
+      "selector": "#termly-code-snippet-support > div > div > div > div > div:nth-of-type(2) > button:nth-of-type(1)",
+      "action": "observe",
+      "url": "https://www.factors.ai/",
+      "screenshot": "assets/step-02-primary-cta.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 182.91,
+        "y": 706.67,
+        "width": 154.31,
+        "height": 35,
+        "cx": 260.06,
+        "cy": 724.17,
+        "normX": 0.1428955078125,
+        "normY": 0.88333984375,
+        "normW": 0.120556640625,
+        "normH": 0.04375,
+        "normCx": 0.203173828125,
+        "normCy": 0.90521484375,
+        "zoom": 1.55,
+        "placement": "top",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 3,
+      "id": "feature-panel",
+      "title": "Interactive Feature & Workflow Showcase",
+      "description": "Interactive Feature & Workflow Showcase captured directly from live rendered DOM state via DemoCI.",
+      "selector": "#w-tabs-1-data-w-pane-0",
+      "action": "observe",
+      "url": "https://www.factors.ai/",
+      "screenshot": "assets/step-03-feature-panel.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 88,
+        "y": 160.17,
+        "width": 480,
+        "height": 480,
+        "cx": 328,
+        "cy": 400.17,
+        "normX": 0.06875,
+        "normY": 0.20021484375,
+        "normW": 0.375,
+        "normH": 0.6,
+        "normCx": 0.25625,
+        "normCy": 0.50021484375,
+        "zoom": 1.35,
+        "placement": "right",
+        "hasTargetBox": true
+      }
+    }
+  ]
+}

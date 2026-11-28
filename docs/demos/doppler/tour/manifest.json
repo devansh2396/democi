@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "1.0",
+  "generator": "democi@0.1.0",
+  "name": "Doppler — Live Product Tour",
+  "description": "Auto-captured from https://doppler.com/ via DemoCI",
+  "generatedAt": "2026-11-28T13:18:54.762Z",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "hideWatermark": false,
+  "cta": {
+    "label": "Wire Into Your CI Free",
+    "url": "https://devansh2396.github.io/democi/",
+    "captureEmail": false,
+    "webhookUrl": null
+  },
+  "steps": [
+    {
+      "index": 1,
+      "id": "navigation-bar",
+      "title": "Product Navigation & Key Workflows",
+      "description": "Product Navigation & Key Workflows captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div:nth-of-type(1) > div > div:nth-of-type(2) > header",
+      "action": "observe",
+      "url": "https://www.doppler.com/",
+      "screenshot": "assets/step-01-navigation-bar.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 72,
+        "cx": 640,
+        "cy": 36,
+        "normX": 0,
+        "normY": 0,
+        "normW": 1,
+        "normH": 0.09,
+        "normCx": 0.5,
+        "normCy": 0.045,
+        "zoom": 1.3,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 2,
+      "id": "hero-headline",
+      "title": "One platform. Every secret. Human or AI.",
+      "description": "Core Value Proposition captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div:nth-of-type(1) > div > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > h1",
+      "action": "observe",
+      "url": "https://www.doppler.com/",
+      "screenshot": "assets/step-02-hero-headline.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 14,
+        "y": 184,
+        "width": 304.86,
+        "height": 172.78,
+        "cx": 166.43,
+        "cy": 270.39,
+        "normX": 0.0109375,
+        "normY": 0.23,
+        "normW": 0.23817138671875,
+        "normH": 0.2159765625,
+        "normCx": 0.130023193359375,
+        "normCy": 0.33798828125,
+        "zoom": 1.32,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 3,
+      "id": "primary-cta",
+      "title": "Cookie Settings",
+      "description": "Primary Hero Call-to-Action captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div:nth-of-type(1) > div > div:nth-of-type(5) > div:nth-of-type(2) > button:nth-of-type(1)",
+      "action": "observe",
+      "url": "https://www.doppler.com/",
+      "screenshot": "assets/step-03-primary-cta.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 35,
+        "y": 720,
+        "width": 236,
+        "height": 45,
+        "cx": 153,
+        "cy": 742.5,
+        "normX": 0.02734375,
+        "normY": 0.9,
+        "normW": 0.184375,
+        "normH": 0.05625,
+        "normCx": 0.11953125,
+        "normCy": 0.928125,
+        "zoom": 1.55,
+        "placement": "top",
+        "hasTargetBox": true
+      }
+    }
+  ]
+}

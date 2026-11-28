@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "1.0",
+  "generator": "democi@0.1.0",
+  "name": "Campfire — Live Product Tour",
+  "description": "Auto-captured from https://campfire.ai/ via DemoCI",
+  "generatedAt": "2026-11-28T13:19:11.328Z",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "hideWatermark": false,
+  "cta": {
+    "label": "Wire Into Your CI Free",
+    "url": "https://devansh2396.github.io/democi/",
+    "captureEmail": false,
+    "webhookUrl": null
+  },
+  "steps": [
+    {
+      "index": 1,
+      "id": "primary-cta",
+      "title": "Introducing Campfire Inventory: designed for operatio...",
+      "description": "Primary Hero Call-to-Action captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div:nth-of-type(3) > div:nth-of-type(1) > header > button",
+      "action": "observe",
+      "url": "https://campfire.ai/",
+      "screenshot": "assets/step-01-primary-cta.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 39,
+        "cx": 640,
+        "cy": 19.5,
+        "normX": 0,
+        "normY": 0,
+        "normW": 1,
+        "normH": 0.04875,
+        "normCx": 0.5,
+        "normCy": 0.024375,
+        "zoom": 1.55,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 2,
+      "id": "hero-headline",
+      "title": "Month end shouldn't take all month",
+      "description": "Core Value Proposition captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div:nth-of-type(3) > main > div:nth-of-type(1) > section > div:nth-of-type(1) > div > div > div > h1",
+      "action": "observe",
+      "url": "https://campfire.ai/",
+      "screenshot": "assets/step-02-hero-headline.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 97.78,
+        "y": 209.66,
+        "width": 502.22,
+        "height": 223.97,
+        "cx": 348.89,
+        "cy": 321.64,
+        "normX": 0.0763916015625,
+        "normY": 0.2620703125,
+        "normW": 0.3923583984375,
+        "normH": 0.2799609375,
+        "normCx": 0.27257080078125,
+        "normCy": 0.40205078125,
+        "zoom": 1.32,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 3,
+      "id": "feature-panel",
+      "title": "The top accounting teams use Campfire for:",
+      "description": "Interactive Feature & Workflow Showcase captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div:nth-of-type(3) > main > div:nth-of-type(2) > section > div > div > h2",
+      "action": "observe",
+      "url": "https://campfire.ai/",
+      "screenshot": "assets/step-03-feature-panel.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 97.77,
+        "y": 379.05,
+        "width": 233.77,
+        "height": 42.69,
+        "cx": 214.65,
+        "cy": 400.39,
+        "normX": 0.07637939453125,
+        "normY": 0.47380859375,
+        "normW": 0.18262939453125,
+        "normH": 0.053359375,
+        "normCx": 0.167694091796875,
+        "normCy": 0.50048828125,
+        "zoom": 1.35,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 4,
+      "id": "navigation-bar",
+      "title": "Get to know Campfire One platform for general ledger,...",
+      "description": "Product Navigation & Key Workflows captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div:nth-of-type(3) > main > div:nth-of-type(3) > section > div > header",
+      "action": "observe",
+      "url": "https://campfire.ai/",
+      "screenshot": "assets/step-04-navigation-bar.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 97.77,
+        "y": 714.89,
+        "width": 1084.45,
+        "height": 85.11,
+        "cx": 639.99,
+        "cy": 757.45,
+        "normX": 0.07637939453125,
+        "normY": 0.89361328125,
+        "normW": 0.84722900390625,
+        "normH": 0.10638671875,
+        "normCx": 0.499993896484375,
+        "normCy": 0.946806640625,
+        "zoom": 1.3,
+        "placement": "top",
+        "hasTargetBox": true
+      }
+    }
+  ]
+}

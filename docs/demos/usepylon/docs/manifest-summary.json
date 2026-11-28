@@ -1,0 +1,30 @@
+{
+  "name": "Pylon — Live Product Tour",
+  "generatedAt": "2026-11-28T13:19:02.424Z",
+  "steps": [
+    {
+      "index": 1,
+      "id": "navigation-bar",
+      "title": "The support metrics that matter in the age of AI Regi...",
+      "description": "Product Navigation & Key Workflows captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div:nth-of-type(2)",
+      "image": "assets/step-01-navigation-bar.png"
+    },
+    {
+      "index": 2,
+      "id": "hero-headline",
+      "title": "The new way to run customer support.",
+      "description": "Core Value Proposition captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > h1",
+      "image": "assets/step-02-hero-headline.png"
+    },
+    {
+      "index": 3,
+      "id": "primary-cta",
+      "title": "Book a demo",
+      "description": "Primary Hero Call-to-Action captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > a:nth-of-type(1)",
+      "image": "assets/step-03-primary-cta.png"
+    }
+  ]
+}

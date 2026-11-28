@@ -1,0 +1,30 @@
+{
+  "name": "Doppler — Live Product Tour",
+  "generatedAt": "2026-11-28T13:18:54.762Z",
+  "steps": [
+    {
+      "index": 1,
+      "id": "navigation-bar",
+      "title": "Product Navigation & Key Workflows",
+      "description": "Product Navigation & Key Workflows captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div:nth-of-type(1) > div > div:nth-of-type(2) > header",
+      "image": "assets/step-01-navigation-bar.png"
+    },
+    {
+      "index": 2,
+      "id": "hero-headline",
+      "title": "One platform. Every secret. Human or AI.",
+      "description": "Core Value Proposition captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div:nth-of-type(1) > div > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > h1",
+      "image": "assets/step-02-hero-headline.png"
+    },
+    {
+      "index": 3,
+      "id": "primary-cta",
+      "title": "Cookie Settings",
+      "description": "Primary Hero Call-to-Action captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div:nth-of-type(1) > div > div:nth-of-type(5) > div:nth-of-type(2) > button:nth-of-type(1)",
+      "image": "assets/step-03-primary-cta.png"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "Campfire — Live Product Tour",
+  "generatedAt": "2026-11-28T13:19:11.328Z",
+  "steps": [
+    {
+      "index": 1,
+      "id": "primary-cta",
+      "title": "Introducing Campfire Inventory: designed for operatio...",
+      "description": "Primary Hero Call-to-Action captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div:nth-of-type(3) > div:nth-of-type(1) > header > button",
+      "image": "assets/step-01-primary-cta.png"
+    },
+    {
+      "index": 2,
+      "id": "hero-headline",
+      "title": "Month end shouldn't take all month",
+      "description": "Core Value Proposition captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div:nth-of-type(3) > main > div:nth-of-type(1) > section > div:nth-of-type(1) > div > div > div > h1",
+      "image": "assets/step-02-hero-headline.png"
+    },
+    {
+      "index": 3,
+      "id": "feature-panel",
+      "title": "The top accounting teams use Campfire for:",
+      "description": "Interactive Feature & Workflow Showcase captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div:nth-of-type(3) > main > div:nth-of-type(2) > section > div > div > h2",
+      "image": "assets/step-03-feature-panel.png"
+    },
+    {
+      "index": 4,
+      "id": "navigation-bar",
+      "title": "Get to know Campfire One platform for general ledger,...",
+      "description": "Product Navigation & Key Workflows captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div:nth-of-type(3) > main > div:nth-of-type(3) > section > div > header",
+      "image": "assets/step-04-navigation-bar.png"
+    }
+  ]
+}

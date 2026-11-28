@@ -1,0 +1,30 @@
+{
+  "name": "Factors.ai — Live Product Tour",
+  "generatedAt": "2026-11-28T13:19:51.447Z",
+  "steps": [
+    {
+      "index": 1,
+      "id": "navigation-bar",
+      "title": "Products Solutions Customers Resources Pricing",
+      "description": "Product Navigation & Key Workflows captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div > div:nth-of-type(1) > nav",
+      "image": "assets/step-01-navigation-bar.png"
+    },
+    {
+      "index": 2,
+      "id": "primary-cta",
+      "title": "Preferences",
+      "description": "Primary Hero Call-to-Action captured directly from live rendered DOM state via DemoCI.",
+      "selector": "#termly-code-snippet-support > div > div > div > div > div:nth-of-type(2) > button:nth-of-type(1)",
+      "image": "assets/step-02-primary-cta.png"
+    },
+    {
+      "index": 3,
+      "id": "feature-panel",
+      "title": "Interactive Feature & Workflow Showcase",
+      "description": "Interactive Feature & Workflow Showcase captured directly from live rendered DOM state via DemoCI.",
+      "selector": "#w-tabs-1-data-w-pane-0",
+      "image": "assets/step-03-feature-panel.png"
+    }
+  ]
+}

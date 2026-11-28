@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "1.0",
+  "generator": "democi@0.1.0",
+  "name": "Pylon — Live Product Tour",
+  "description": "Auto-captured from https://usepylon.com/ via DemoCI",
+  "generatedAt": "2026-11-28T13:19:02.424Z",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "hideWatermark": false,
+  "cta": {
+    "label": "Wire Into Your CI Free",
+    "url": "https://devansh2396.github.io/democi/",
+    "captureEmail": false,
+    "webhookUrl": null
+  },
+  "steps": [
+    {
+      "index": 1,
+      "id": "navigation-bar",
+      "title": "The support metrics that matter in the age of AI Regi...",
+      "description": "Product Navigation & Key Workflows captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div:nth-of-type(2)",
+      "action": "observe",
+      "url": "https://www.usepylon.com/",
+      "screenshot": "assets/step-01-navigation-bar.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 142,
+        "cx": 640,
+        "cy": 71,
+        "normX": 0,
+        "normY": 0,
+        "normW": 1,
+        "normH": 0.1775,
+        "normCx": 0.5,
+        "normCy": 0.08875,
+        "zoom": 1.3,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 2,
+      "id": "hero-headline",
+      "title": "The new way to run customer support.",
+      "description": "Core Value Proposition captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > h1",
+      "action": "observe",
+      "url": "https://www.usepylon.com/",
+      "screenshot": "assets/step-02-hero-headline.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 24,
+        "y": 420,
+        "width": 616,
+        "height": 144,
+        "cx": 332,
+        "cy": 492,
+        "normX": 0.01875,
+        "normY": 0.525,
+        "normW": 0.48125,
+        "normH": 0.18,
+        "normCx": 0.259375,
+        "normCy": 0.615,
+        "zoom": 1.32,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 3,
+      "id": "primary-cta",
+      "title": "Book a demo",
+      "description": "Primary Hero Call-to-Action captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > a:nth-of-type(1)",
+      "action": "observe",
+      "url": "https://www.usepylon.com/",
+      "screenshot": "assets/step-03-primary-cta.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 696,
+        "y": 524,
+        "width": 127.89,
+        "height": 40,
+        "cx": 759.95,
+        "cy": 544,
+        "normX": 0.54375,
+        "normY": 0.655,
+        "normW": 0.09991455078125,
+        "normH": 0.05,
+        "normCx": 0.593707275390625,
+        "normCy": 0.68,
+        "zoom": 1.55,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    }
+  ]
+}

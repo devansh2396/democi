@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "1.0",
+  "generator": "democi@0.1.0",
+  "name": "Chameleon — Live Product Tour",
+  "description": "Auto-captured from https://chameleon.io/ via DemoCI",
+  "generatedAt": "2026-11-28T13:20:28.313Z",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "hideWatermark": false,
+  "cta": {
+    "label": "Wire Into Your CI Free",
+    "url": "https://devansh2396.github.io/democi/",
+    "captureEmail": false,
+    "webhookUrl": null
+  },
+  "steps": [
+    {
+      "index": 1,
+      "id": "navigation-bar",
+      "title": "Platform Use Cases Integrations Resources Pricing",
+      "description": "Product Navigation & Key Workflows captured directly from live rendered DOM state via DemoCI.",
+      "selector": "#app > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div > div > nav",
+      "action": "observe",
+      "url": "https://www.chameleon.io/",
+      "screenshot": "assets/step-01-navigation-bar.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 190.84,
+        "y": 28,
+        "width": 485.73,
+        "height": 24,
+        "cx": 433.71,
+        "cy": 40,
+        "normX": 0.1490966796875,
+        "normY": 0.035,
+        "normW": 0.37947998046875,
+        "normH": 0.03,
+        "normCx": 0.338836669921875,
+        "normCy": 0.05,
+        "zoom": 1.3,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 2,
+      "id": "hero-headline",
+      "title": "The digital adoption platformwith the most advanced AI",
+      "description": "Core Value Proposition captured directly from live rendered DOM state via DemoCI.",
+      "selector": "#section1 > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div > div:nth-of-type(1) > h1",
+      "action": "observe",
+      "url": "https://www.chameleon.io/",
+      "screenshot": "assets/step-02-hero-headline.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 16,
+        "y": 155.5,
+        "width": 701.33,
+        "height": 96,
+        "cx": 366.66,
+        "cy": 203.5,
+        "normX": 0.0125,
+        "normY": 0.194375,
+        "normW": 0.54791259765625,
+        "normH": 0.12,
+        "normCx": 0.286456298828125,
+        "normCy": 0.254375,
+        "zoom": 1.32,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 3,
+      "id": "primary-cta",
+      "title": "Book a demo",
+      "description": "Primary Hero Call-to-Action captured directly from live rendered DOM state via DemoCI.",
+      "selector": "#section1 > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div > div:nth-of-type(2) > div > a:nth-of-type(1)",
+      "action": "observe",
+      "url": "https://www.chameleon.io/",
+      "screenshot": "assets/step-03-primary-cta.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 781.33,
+        "y": 214,
+        "width": 147.13,
+        "height": 52,
+        "cx": 854.89,
+        "cy": 240,
+        "normX": 0.61041259765625,
+        "normY": 0.2675,
+        "normW": 0.11494140625,
+        "normH": 0.065,
+        "normCx": 0.66788330078125,
+        "normCy": 0.3,
+        "zoom": 1.55,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 4,
+      "id": "feature-panel",
+      "title": "SINCE 2023 READ CASE STUDY SINCE 2022 SINCE 2024 READ...",
+      "description": "Interactive Feature & Workflow Showcase captured directly from live rendered DOM state via DemoCI.",
+      "selector": "#section2",
+      "action": "observe",
+      "url": "https://www.chameleon.io/",
+      "screenshot": "assets/step-04-feature-panel.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 0,
+        "y": 245,
+        "width": 1280,
+        "height": 310.38,
+        "cx": 640,
+        "cy": 400.19,
+        "normX": 0,
+        "normY": 0.30625,
+        "normW": 1,
+        "normH": 0.38796875,
+        "normCx": 0.5,
+        "normCy": 0.500234375,
+        "zoom": 1.35,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    }
+  ]
+}
