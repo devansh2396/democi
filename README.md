@@ -91,12 +91,13 @@ test('onboarding tour', async ({ page }) => {
 
 ---
 
-## Founding Pricing & Done-For-You CI Setup
+## Founding Pricing & Self-Serve Checkout
 
 - **MIT Open-Source CLI & Self-Hosted Export:** `$0` forever (`tour/`, `video/`, `docs/` belong to you with zero lock-in).
 - **Founding Pro (`$24.50/mo`, normally `$49/mo`):** Remove `"Built with DemoCI"` watermark, hosted analytics, `500` managed CI runs/mo, MP4 + GIF pipelines.
 - **Founding Team (`$74.50/mo`, normally `$149/mo`):** **Unlimited team seats**, PII selector masking, PR visual-diff reviews, custom webhooks, zero Navattic/Storylane seat tax.
 
-Want us to wire DemoCI into your Playwright suite or staging app so your sales/docs demos stay synced automatically?
+Ready to lock `50%` Founding pricing via instant card checkout (backed by Paddle Merchant of Record & 14-day refund) or request a free 60-second custom sample?
+- **Self-Serve Card Checkout (Code `FOUNDING50`):** https://democi-web.vercel.app/#pricing
 - [Request a free 60-second sample on GitHub](https://github.com/devansh2396/democi/issues/new?title=Free+DemoCI+Tour+Request&body=App+URL%3A+%0AFlow+to+capture%3A+)
 - Email: `futurewealth.ailab@gmail.com`
