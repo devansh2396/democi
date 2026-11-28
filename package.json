@@ -1,5 +1,5 @@
 {
-  "name": "democi",
+  "name": "@shipcraftlabs/democi",
   "version": "0.2.0",
   "description": "Demo-as-Code: Turn Playwright scripts or YAML specs into self-updating interactive product tours, auto-zoom videos, and Markdown docs in CI.",
   "type": "module",

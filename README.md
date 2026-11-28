@@ -16,16 +16,16 @@ Stop paying `$500–$1,200/mo` and re-recording product tours by hand every spri
 ## Quickstart
 
 ```bash
-# Run directly via npx (from GitHub or npm)
-npx --yes github:devansh2396/democi init
-npx --yes github:devansh2396/democi run democi.yml --out ./democi-out
-npx --yes github:devansh2396/democi export-bundle --in ./democi-out --out ./public/tour
+# Run directly via npx from npm
+npx @shipcraftlabs/democi init
+npx @shipcraftlabs/democi run democi.yml --out ./democi-out
+npx @shipcraftlabs/democi export-bundle --in ./democi-out --out ./public/tour
 ```
 
 If installed locally as a dev dependency:
 
 ```bash
-npm install -D github:devansh2396/democi
+npm install -D @shipcraftlabs/democi
 npx democi run democi.yml --out ./democi-out
 ```
 
@@ -47,7 +47,7 @@ npx democi run democi.yml --out ./democi-out
 
 1. **Clear OAuth / SSO / 2FA once (`democi auth save`):**
    ```bash
-   npx --yes github:devansh2396/democi auth save https://app.yourproduct.com/login --out auth.json
+   npx @shipcraftlabs/democi auth save https://app.yourproduct.com/login --out auth.json
    # Pass locally via --storage-state auth.json, or base64-encode auth.json into DEMOCI_STORAGE_STATE_B64 for CI
    ```
 2. **Attach to a persistent signed-in browser (`--cdp-url`):** Launch Chromium with `--remote-debugging-port=9222`, clear any live third-party auth gate once, and run `democi run democi.yml --cdp-url http://127.0.0.1:9222`. DemoCI reuses your existing signed-in context on a fresh tab and disconnects cleanly without killing your browser.
@@ -70,7 +70,7 @@ npx democi run democi.yml --out ./democi-out
 
 ```js
 import { test } from '@playwright/test';
-import { createDemoRecorder } from 'democi/sdk';
+import { createDemoRecorder } from '@shipcraftlabs/democi/sdk';
 
 test('onboarding tour', async ({ page }) => {
   const demo = createDemoRecorder({
