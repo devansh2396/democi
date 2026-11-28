@@ -6,17 +6,19 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
-import { runDemoSpec } from '../src/capture.mjs';
+import { runDemoSpec, saveAuthState } from '../src/capture.mjs';
 
-const VERSION = '0.1.0';
+const VERSION = '0.2.0';
 
 function printHelp() {
   console.log(`democi v${VERSION} — Demo-as-Code: Playwright/YAML -> Interactive Tour, Auto-Zoom MP4 & Docs
 
 Usage:
   democi init [--dir .]                   Scaffold starter democi.yml and GitHub Action workflow
-  democi run [spec.yml] [--out dir] [--no-video]
-                                          Execute Playwright steps and generate tour, docs & video
+  democi auth save <url> [--out auth.json]
+                                          Launch headed browser to clear OAuth/SSO/2FA once and save storageState
+  democi run [spec.yml] [--out dir] [--no-video] [--storage-state auth.json] [--cdp-url http://127.0.0.1:9222]
+                                          Execute Playwright steps (with optional auth/CDP/route mocks) and generate outputs
   democi export-bundle [--in dir] [--out dir]
                                           Copy self-hostable tour static bundle ready for Vercel/S3/CDN
   democi --version | --help`);
@@ -108,6 +110,32 @@ async function main() {
     return;
   }
 
+  if (command === 'auth') {
+    const subcommand = rest[0];
+    if (subcommand === 'save') {
+      const { values, positionals } = parseArgs({
+        args: rest.slice(1),
+        options: {
+          out: { type: 'string', default: 'auth.json' },
+          headless: { type: 'boolean', default: false },
+        },
+        allowPositionals: true,
+      });
+      const targetUrl = positionals[0];
+      if (!targetUrl) {
+        throw new Error('Usage: democi auth save <url> [--out auth.json]');
+      }
+      const res = await saveAuthState({
+        url: targetUrl,
+        outPath: values.out,
+        headless: values.headless,
+      });
+      console.log(JSON.stringify(res, null, 2));
+      return;
+    }
+    throw new Error(`Unknown auth subcommand: ${subcommand || '(none)'}. Expected "democi auth save <url>".`);
+  }
+
   if (command === 'run') {
     const { values, positionals } = parseArgs({
       args: rest,
@@ -116,6 +144,8 @@ async function main() {
         'no-video': { type: 'boolean', default: false },
         'no-docs': { type: 'boolean', default: false },
         'no-tour': { type: 'boolean', default: false },
+        'storage-state': { type: 'string' },
+        'cdp-url': { type: 'string' },
       },
       allowPositionals: true,
     });
@@ -125,6 +155,8 @@ async function main() {
       skipVideo: values['no-video'],
       skipDocs: values['no-docs'],
       skipTour: values['no-tour'],
+      storageState: values['storage-state'],
+      cdpUrl: values['cdp-url'],
     });
     console.log(JSON.stringify({ ok: true, outDir: path.resolve(values.out), outputs: result.outputs }, null, 2));
     return;

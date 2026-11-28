@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
-import { execFile } from 'node:child_process';
+import { execFile, spawn } from 'node:child_process';
 import fs from 'node:fs/promises';
 import http from 'node:http';
+import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { promisify } from 'node:util';
+import { chromium } from 'playwright';
 import YAML from 'yaml';
 import {
   buildDocsMarkdown,
@@ -59,7 +61,7 @@ test('buildInteractiveTour & buildDocsMarkdown generate self-hosted bundles, res
 
     const manifest = {
       schemaVersion: '1.0',
-      generator: 'democi@0.1.0',
+      generator: 'democi@0.2.0',
       name: 'XSS </script> Test',
       description: 'Checks watermark toggle & markdown docs.',
       generatedAt: '2026-11-28T09:00:00.000Z',
@@ -230,6 +232,292 @@ steps:
     assert.ok(Number(probe.format.duration) > 3, `Expected >3s duration, got ${probe.format.duration}`);
   } finally {
     await fs.rm(tmpOut, { recursive: true, force: true });
+    await new Promise((resolve) => server.close(resolve));
+  }
+});
+
+async function getFreePort() {
+  return new Promise((resolve, reject) => {
+    const srv = net.createServer();
+    srv.unref();
+    srv.on('error', reject);
+    srv.listen(0, '127.0.0.1', () => {
+      const addr = srv.address();
+      srv.close(() => resolve(addr.port));
+    });
+  });
+}
+
+test('v0.2.0 auth: storageState file and DEMOCI_STORAGE_STATE_B64 unlock cookie-gated dashboards', async () => {
+  const server = http.createServer((req, res) => {
+    const cookie = String(req.headers.cookie || '');
+    if (!cookie.includes('session=valid_demo_token')) {
+      res.writeHead(401, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.end('<html><body><h1 id="unauth">Unauthorized</h1></body></html>');
+      return;
+    }
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end('<html><body style="padding:40px;font-family:sans-serif"><h1 id="auth-dash">Authenticated Billing Console</h1></body></html>');
+  });
+
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const baseUrl = `http://127.0.0.1:${server.address().port}`;
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'democi-auth-'));
+  const prevB64 = process.env.DEMOCI_STORAGE_STATE_B64;
+  delete process.env.DEMOCI_STORAGE_STATE_B64;
+
+  try {
+    const storageStateObj = {
+      cookies: [
+        {
+          name: 'session',
+          value: 'valid_demo_token',
+          domain: '127.0.0.1',
+          path: '/',
+          expires: Math.floor(Date.now() / 1000) + 3600,
+          httpOnly: false,
+          secure: false,
+          sameSite: 'Lax',
+        },
+      ],
+      origins: [],
+    };
+    const authPath = path.join(tmpDir, 'auth.json');
+    const specPath = path.join(tmpDir, 'democi.yml');
+    await fs.writeFile(authPath, JSON.stringify(storageStateObj), 'utf-8');
+    await fs.writeFile(
+      specPath,
+      `name: Cookie Auth Demo\nbaseUrl: ${baseUrl}\nauth:\n  storageState: ./auth.json\nsteps:\n  - id: dash\n    title: Signed-In Billing View\n    selector: "#auth-dash"\n    action: observe\n`,
+      'utf-8',
+    );
+
+    const fileRun = await runDemoSpec(specPath, { outDir: path.join(tmpDir, 'out-file'), skipVideo: true });
+    assert.equal(fileRun.manifest.steps.length, 1);
+    assert.equal(fileRun.manifest.steps[0].selector, '#auth-dash');
+
+    process.env.DEMOCI_STORAGE_STATE_B64 = Buffer.from(JSON.stringify(storageStateObj)).toString('base64');
+    const envRun = await runDemoSpec(
+      {
+        name: 'Env Auth Demo',
+        baseUrl,
+        steps: [{ id: 'dash-b64', title: 'Signed-In Env View', selector: '#auth-dash', action: 'observe' }],
+      },
+      { outDir: path.join(tmpDir, 'out-b64'), skipVideo: true },
+    );
+    assert.equal(envRun.manifest.steps.length, 1);
+    assert.ok(envRun.manifest.steps[0].box.width > 0);
+  } finally {
+    if (prevB64 === undefined) delete process.env.DEMOCI_STORAGE_STATE_B64;
+    else process.env.DEMOCI_STORAGE_STATE_B64 = prevB64;
+    await fs.rm(tmpDir, { recursive: true, force: true });
+    await new Promise((resolve) => server.close(resolve));
+  }
+});
+
+test('v0.2.0 routes: deterministic YAML routes stub Stripe checkout & API calls without network hits', async () => {
+  let apiHits = 0;
+  const server = http.createServer((req, res) => {
+    if (req.url === '/api/stripe-checkout') {
+      apiHits += 1;
+      res.writeHead(500, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: 'real endpoint should be mocked' }));
+      return;
+    }
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end(`<!doctype html><html><body style="padding:40px;font-family:sans-serif">
+      <h1>Checkout Mock Demo</h1>
+      <div id="mount">Loading...</div>
+      <script>
+        fetch('/api/stripe-checkout')
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            var el = document.createElement('div');
+            el.id = 'stripe-result-ready';
+            el.textContent = d.status + ':' + d.plan;
+            document.getElementById('mount').appendChild(el);
+          });
+      </script>
+    </body></html>`);
+  });
+
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const baseUrl = `http://127.0.0.1:${server.address().port}`;
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'democi-routes-'));
+
+  try {
+    const res = await runDemoSpec(
+      {
+        name: 'Stripe Route Mock Tour',
+        baseUrl,
+        routes: [
+          {
+            url: '**/api/stripe-checkout',
+            status: 200,
+            body: { status: 'mocked_paid', plan: 'Team' },
+          },
+        ],
+        steps: [
+          {
+            id: 'mocked-stripe',
+            title: 'Deterministic Stripe State',
+            waitForSelector: '#stripe-result-ready',
+            selector: '#stripe-result-ready',
+            action: 'observe',
+          },
+        ],
+      },
+      { outDir: path.join(tmpDir, 'out'), skipVideo: true },
+    );
+    assert.equal(apiHits, 0, 'Real /api/stripe-checkout endpoint must not be hit when mocked');
+    assert.equal(res.manifest.steps.length, 1);
+    assert.ok(res.manifest.steps[0].box.width > 0);
+  } finally {
+    await fs.rm(tmpDir, { recursive: true, force: true });
+    await new Promise((resolve) => server.close(resolve));
+  }
+});
+
+test('v0.2.0 auth headers: extraHTTPHeaders expands env vars safely and rejects missing vars', async () => {
+  const server = http.createServer((req, res) => {
+    if (req.headers.authorization !== 'Bearer secret_test_123') {
+      res.writeHead(403, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.end('<html><body><h1 id="denied">Forbidden</h1></body></html>');
+      return;
+    }
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end('<html><body style="padding:40px;font-family:sans-serif"><h1 id="bearer-ok">Token Authorized</h1></body></html>');
+  });
+
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const baseUrl = `http://127.0.0.1:${server.address().port}`;
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'democi-hdrs-'));
+  const prevTok = process.env.DEMOCI_TEST_TOKEN;
+  delete process.env.DEMOCI_MISSING_VAR_XYZ;
+
+  try {
+    process.env.DEMOCI_TEST_TOKEN = 'secret_test_123';
+    const okRun = await runDemoSpec(
+      {
+        name: 'Header Auth Tour',
+        baseUrl,
+        auth: {
+          extraHTTPHeaders: {
+            Authorization: 'Bearer ${DEMOCI_TEST_TOKEN}',
+          },
+        },
+        steps: [{ id: 'bearer', title: 'Authorized Header View', selector: '#bearer-ok', action: 'observe' }],
+      },
+      { outDir: path.join(tmpDir, 'out'), skipVideo: true },
+    );
+    assert.equal(okRun.manifest.steps.length, 1);
+    assert.ok(okRun.manifest.steps[0].box.width > 0);
+
+    await assert.rejects(
+      () =>
+        runDemoSpec(
+          {
+            name: 'Missing Env Tour',
+            baseUrl,
+            auth: {
+              extraHTTPHeaders: {
+                Authorization: 'Bearer ${DEMOCI_MISSING_VAR_XYZ}',
+              },
+            },
+            steps: [{ id: 'nope', title: 'Should Fail Fast', selector: 'body' }],
+          },
+          { outDir: path.join(tmpDir, 'out-fail'), skipVideo: true },
+        ),
+      /DEMOCI_MISSING_VAR_XYZ/,
+    );
+  } finally {
+    if (prevTok === undefined) delete process.env.DEMOCI_TEST_TOKEN;
+    else process.env.DEMOCI_TEST_TOKEN = prevTok;
+    await fs.rm(tmpDir, { recursive: true, force: true });
+    await new Promise((resolve) => server.close(resolve));
+  }
+});
+
+test('v0.2.0 CDP attach: connectOverCDP reuses signed-in context and leaves browser alive', async () => {
+  const server = http.createServer((req, res) => {
+    const cookie = String(req.headers.cookie || '');
+    if (!cookie.includes('session=cdp_live_cookie')) {
+      res.writeHead(401, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.end('<html><body><h1 id="cdp-login">Login Gate</h1></body></html>');
+      return;
+    }
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end('<html><body style="padding:40px;font-family:sans-serif"><h1 id="cdp-authed">Persistent CDP Dashboard</h1></body></html>');
+  });
+
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const baseUrl = `http://127.0.0.1:${server.address().port}`;
+  const cdpPort = await getFreePort();
+  const cdpUrl = `http://127.0.0.1:${cdpPort}`;
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'democi-cdp-'));
+  const userDataDir = path.join(tmpDir, 'chrome-profile');
+  await fs.mkdir(userDataDir, { recursive: true });
+
+  const chromeProc = spawn(
+    chromium.executablePath(),
+    [
+      '--headless=new',
+      `--remote-debugging-port=${cdpPort}`,
+      `--user-data-dir=${userDataDir}`,
+      '--no-first-run',
+      '--no-default-browser-check',
+      ...(process.platform === 'linux' ? ['--no-sandbox', '--disable-dev-shm-usage'] : []),
+      'about:blank',
+    ],
+    { stdio: 'ignore' },
+  );
+
+  try {
+    let ready = false;
+    for (let i = 0; i < 60; i += 1) {
+      const r = await fetch(`${cdpUrl}/json/version`).catch(() => null);
+      if (r && r.ok) {
+        ready = true;
+        break;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 150));
+    }
+    assert.ok(ready, 'Persistent Chromium CDP server failed to become ready');
+
+    const setupBrowser = await chromium.connectOverCDP(cdpUrl);
+    try {
+      const setupContext = setupBrowser.contexts()[0];
+      assert.ok(setupContext, 'Expected default browser context on CDP browser');
+      await setupContext.addCookies([
+        {
+          name: 'session',
+          value: 'cdp_live_cookie',
+          url: baseUrl,
+        },
+      ]);
+    } finally {
+      await setupBrowser.close();
+    }
+
+    const res = await runDemoSpec(
+      {
+        name: 'Persistent CDP Tour',
+        baseUrl,
+        steps: [{ id: 'cdp-step', title: 'CDP Dashboard', selector: '#cdp-authed', action: 'observe' }],
+      },
+      { outDir: path.join(tmpDir, 'out'), cdpUrl, skipVideo: true },
+    );
+
+    assert.equal(res.manifest.steps.length, 1);
+    const pngStat = await fs.stat(path.join(tmpDir, 'out', res.manifest.steps[0].screenshot));
+    assert.ok(pngStat.size > 5000, `Expected PNG > 5000 bytes, got ${pngStat.size}`);
+
+    const afterVersion = await fetch(`${cdpUrl}/json/version`);
+    assert.equal(afterVersion.status, 200, 'Host browser must stay alive after DemoCI CDP disconnect');
+  } finally {
+    chromeProc.kill('SIGTERM');
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    if (!chromeProc.killed) chromeProc.kill('SIGKILL');
+    await fs.rm(tmpDir, { recursive: true, force: true }).catch(() => {});
     await new Promise((resolve) => server.close(resolve));
   }
 });

@@ -34,11 +34,35 @@ npx democi run democi.yml --out ./democi-out
 ## GitHub Action (Auto-Update Demos on Every Push)
 
 ```yaml
-- uses: devansh2396/democi@v0.1.0
+- uses: devansh2396/democi@v0.2.0
   with:
     spec: democi.yml
     out-dir: public/demo
+    storage-state-b64: ${{ secrets.DEMOCI_STORAGE_STATE_B64 }}
 ```
+
+---
+
+## Authenticated SaaS, OAuth/2FA & Stripe Iframes (`v0.2.0`)
+
+1. **Clear OAuth / SSO / 2FA once (`democi auth save`):**
+   ```bash
+   npx --yes github:devansh2396/democi auth save https://app.yourproduct.com/login --out auth.json
+   # Pass locally via --storage-state auth.json, or base64-encode auth.json into DEMOCI_STORAGE_STATE_B64 for CI
+   ```
+2. **Attach to a persistent signed-in browser (`--cdp-url`):** Launch Chromium with `--remote-debugging-port=9222`, clear any live third-party auth gate once, and run `democi run democi.yml --cdp-url http://127.0.0.1:9222`. DemoCI reuses your existing signed-in context on a fresh tab and disconnects cleanly without killing your browser.
+3. **Mock Stripe Checkout iframes & flaky APIs deterministically in YAML (`routes` + `extraHTTPHeaders`):**
+   ```yaml
+   auth:
+     extraHTTPHeaders:
+       Authorization: "Bearer ${DEMO_API_TOKEN}"
+   routes:
+     - url: "**/api/checkout/session"
+       status: 200
+       body:
+         sessionUrl: "https://checkout.stripe.com/c/pay/demo_mock"
+         status: "complete"
+   ```
 
 ---
 

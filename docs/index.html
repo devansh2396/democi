@@ -194,7 +194,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: devansh2396/democi@v0.1.0
+      - uses: devansh2396/democi@v0.2.0
         with:
           spec: democi.yml
           out-dir: public/demo</pre>
@@ -234,6 +234,12 @@ jobs:
               <td style="color:#34d399;font-weight:700;">Yes (`tour/index.html` MIT output)</td>
               <td>Hosted iframe lock-in (breaks if cancelled)</td>
               <td>Hosted lock-in</td>
+            </tr>
+            <tr>
+              <td>Authenticated SaaS Flows (OAuth / 2FA / Stripe iframes) &bull; <code>v0.2.0</code></td>
+              <td style="color:#34d399;font-weight:700;"><code>storageState</code> + <code>connectOverCDP</code> + YAML route mocks</td>
+              <td>Manual browser clicks only</td>
+              <td>Manual extension clicks only</td>
             </tr>
             <tr>
               <td>Team Pricing (5+ editors)</td>
@@ -315,7 +321,7 @@ jobs:
               <li><strong>14-Day 100% Unconditional Refund Guarantee</strong></li>
             </ul>
           </div>
-          <a href="mailto:futurewealth.ailab@gmail.com?subject=Claim%20FOUNDING50%20Pro%20(%2424.50%2Fmo)" class="btn btn-primary">Lock 50% Off Pro ($24.50/mo)</a>
+          <a href="https://github.com/devansh2396/democi/issues/new?title=Claim+FOUNDING50+Pro+%28%2424.50%2Fmo%29&body=Company+%2F+App+URL%3A+%0AWork+Email%3A+%0ACoupon+Code%3A+FOUNDING50%0AGoal+%28watermark+removal+%2F+hosted+CI%29%3A+" target="_blank" rel="noopener" class="btn btn-primary">Lock 50% Off Pro ($24.50/mo)</a>
         </div>
 
         <div class="card">
@@ -331,11 +337,15 @@ jobs:
               <li><strong>14-Day Refund + Keep Static Exports Forever</strong></li>
             </ul>
           </div>
-          <a href="mailto:futurewealth.ailab@gmail.com?subject=Claim%20FOUNDING50%20Team%20(%2474.50%2Fmo)" class="btn btn-primary">Claim Team + Free CI PR</a>
+          <a href="https://github.com/devansh2396/democi/issues/new?title=Claim+FOUNDING50+Team+%2B+Free+CI+PR+%28%2474.50%2Fmo%29&body=Company+%2F+App+URL%3A+%0AWork+Email%3A+%0ACoupon+Code%3A+FOUNDING50%0ACurrent+demo+tool+%28Navattic+%2F+Storylane+%2F+Arcade+%2F+Manual%29%3A+" target="_blank" rel="noopener" class="btn btn-primary">Claim Team + Free CI PR</a>
         </div>
       </div>
       <div style="margin-top:20px;padding:14px 18px;border-radius:12px;border:1px solid #27272a;background:#111116;font-size:13px;color:#d4d4d8;text-align:center;">
         <strong>Zero Risk Guarantee:</strong> 14-day full refund across all paid plans, zero per-seat pricing shocks, and your exported static <code>tour/index.html</code> bundles keep running forever even if you cancel.
+      </div>
+      <div style="margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;font-size:13px;color:#a1a1aa;">
+        <span>Prefer email over GitHub? Reach us directly at <code id="direct-email" style="color:#34d399;">futurewealth.ailab@gmail.com</code></span>
+        <button type="button" class="copy-btn" onclick="copyText('direct-email', this)">Copy email (futurewealth.ailab@gmail.com)</button>
       </div>
     </section>
   </main>

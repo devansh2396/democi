@@ -17,6 +17,18 @@ inputs:
     description: "Set to 'true' to skip MP4 rendering"
     required: false
     default: "false"
+  storage-state:
+    description: "Optional path to Playwright storageState JSON file for authenticated capture"
+    required: false
+    default: ""
+  storage-state-b64:
+    description: "Optional base64-encoded Playwright storageState JSON secret"
+    required: false
+    default: ""
+  cdp-url:
+    description: "Optional persistent browser CDP WebSocket or HTTP endpoint URL"
+    required: false
+    default: ""
 outputs:
   tour-path:
     description: "Generated interactive tour directory"
@@ -37,10 +49,18 @@ runs:
     - name: Run DemoCI compiler
       id: run-democi
       shell: bash
+      env:
+        DEMOCI_STORAGE_STATE_B64: ${{ inputs.storage-state-b64 }}
       run: |
-        VIDEO_FLAG=""
+        ARGS=()
         if [ "${{ inputs.skip-video }}" = "true" ]; then
-          VIDEO_FLAG="--no-video"
+          ARGS+=(--no-video)
         fi
-        node "${{ github.action_path }}/bin/democi.mjs" run "${{ inputs.spec }}" --out "${{ inputs.out-dir }}" $VIDEO_FLAG
+        if [ -n "${{ inputs.storage-state }}" ]; then
+          ARGS+=(--storage-state "${{ inputs.storage-state }}")
+        fi
+        if [ -n "${{ inputs.cdp-url }}" ]; then
+          ARGS+=(--cdp-url "${{ inputs.cdp-url }}")
+        fi
+        node "${{ github.action_path }}/bin/democi.mjs" run "${{ inputs.spec }}" --out "${{ inputs.out-dir }}" "${ARGS[@]}"
         echo "tour_path=${{ inputs.out-dir }}/tour" >> "$GITHUB_OUTPUT"

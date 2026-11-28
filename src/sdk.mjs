@@ -209,7 +209,7 @@ export function createDemoRecorder(options = {}) {
     await ensureDirs();
     const manifest = {
       schemaVersion: '1.0',
-      generator: 'democi@0.1.0',
+      generator: 'democi@0.2.0',
       name,
       description,
       generatedAt: new Date().toISOString(),
