@@ -8,7 +8,7 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { runDemoSpec, saveAuthState } from '../src/capture.mjs';
 
-const VERSION = '0.2.0';
+const VERSION = '0.2.1';
 
 function printHelp() {
   console.log(`democi v${VERSION} — Demo-as-Code: Playwright/YAML -> Interactive Tour, Auto-Zoom MP4 & Docs

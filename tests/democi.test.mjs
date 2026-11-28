@@ -61,7 +61,7 @@ test('buildInteractiveTour & buildDocsMarkdown generate self-hosted bundles, res
 
     const manifest = {
       schemaVersion: '1.0',
-      generator: 'democi@0.2.0',
+      generator: 'democi@0.2.1',
       name: 'XSS </script> Test',
       description: 'Checks watermark toggle & markdown docs.',
       generatedAt: '2026-11-28T09:00:00.000Z',
