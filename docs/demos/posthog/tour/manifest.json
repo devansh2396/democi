@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "1.0",
+  "generator": "democi@0.1.0",
+  "name": "PostHog — Live Product Tour",
+  "description": "Auto-captured from https://posthog.com/ via DemoCI",
+  "generatedAt": "2026-11-28T13:00:32.678Z",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "hideWatermark": false,
+  "cta": {
+    "label": "Wire Into Your CI Free",
+    "url": "https://devansh2396.github.io/democi/",
+    "captureEmail": false,
+    "webhookUrl": null
+  },
+  "steps": [
+    {
+      "index": 1,
+      "id": "primary-cta",
+      "title": "Community",
+      "description": "Primary Hero Call-to-Action captured directly from live rendered DOM state via DemoCI.",
+      "selector": "#taskbar > div:nth-of-type(3) > div > button:nth-of-type(3)",
+      "action": "observe",
+      "url": "https://posthog.com/",
+      "screenshot": "assets/step-01-primary-cta.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 225.84,
+        "y": 14,
+        "width": 85.23,
+        "height": 28,
+        "cx": 268.46,
+        "cy": 28,
+        "normX": 0.1764404296875,
+        "normY": 0.0175,
+        "normW": 0.06658935546875,
+        "normH": 0.035,
+        "normCx": 0.209735107421875,
+        "normCy": 0.035,
+        "zoom": 1.55,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 2,
+      "id": "hero-headline",
+      "title": "Your product's context layer",
+      "description": "Core Value Proposition captured directly from live rendered DOM state via DemoCI.",
+      "selector": "div > div > article > div > div > div > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > h1",
+      "action": "observe",
+      "url": "https://posthog.com/",
+      "screenshot": "assets/step-02-hero-headline.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 214.41,
+        "y": 198.06,
+        "width": 409.59,
+        "height": 80,
+        "cx": 419.2,
+        "cy": 238.06,
+        "normX": 0.1675048828125,
+        "normY": 0.247578125,
+        "normW": 0.3199951171875,
+        "normH": 0.1,
+        "normCx": 0.32750244140625,
+        "normCy": 0.297578125,
+        "zoom": 1.32,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 3,
+      "id": "feature-panel",
+      "title": "Illustrative demo: PostHog AI investigates falling pa...",
+      "description": "Interactive Feature & Workflow Showcase captured directly from live rendered DOM state via DemoCI.",
+      "selector": "div > article > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(1)",
+      "action": "observe",
+      "url": "https://posthog.com/",
+      "screenshot": "assets/step-03-feature-panel.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 222.41,
+        "y": 296.22,
+        "width": 835.19,
+        "height": 477.11,
+        "cx": 640,
+        "cy": 534.77,
+        "normX": 0.1737548828125,
+        "normY": 0.3702734375,
+        "normW": 0.652490234375,
+        "normH": 0.59638671875,
+        "normCx": 0.5,
+        "normCy": 0.668466796875,
+        "zoom": 1.35,
+        "placement": "top",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 4,
+      "id": "navigation-bar",
+      "title": "Fetch Uber for dogs. The dogs drive. 14 drivers online",
+      "description": "Product Navigation & Key Workflows captured directly from live rendered DOM state via DemoCI.",
+      "selector": "div > div > section > div:nth-of-type(1) > div > div:nth-of-type(2) > div > div > div > header",
+      "action": "observe",
+      "url": "https://posthog.com/",
+      "screenshot": "assets/step-04-navigation-bar.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 215.41,
+        "y": 393.3,
+        "width": 447.59,
+        "height": 53.5,
+        "cx": 439.2,
+        "cy": 420.05,
+        "normX": 0.1682861328125,
+        "normY": 0.49162109375,
+        "normW": 0.3496826171875,
+        "normH": 0.066875,
+        "normCx": 0.34312744140625,
+        "normCy": 0.52505859375,
+        "zoom": 1.3,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    }
+  ]
+}

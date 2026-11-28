@@ -1,0 +1,38 @@
+{
+  "name": "PostHog — Live Product Tour",
+  "generatedAt": "2026-11-28T13:00:32.678Z",
+  "steps": [
+    {
+      "index": 1,
+      "id": "primary-cta",
+      "title": "Community",
+      "description": "Primary Hero Call-to-Action captured directly from live rendered DOM state via DemoCI.",
+      "selector": "#taskbar > div:nth-of-type(3) > div > button:nth-of-type(3)",
+      "image": "assets/step-01-primary-cta.png"
+    },
+    {
+      "index": 2,
+      "id": "hero-headline",
+      "title": "Your product's context layer",
+      "description": "Core Value Proposition captured directly from live rendered DOM state via DemoCI.",
+      "selector": "div > div > article > div > div > div > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > h1",
+      "image": "assets/step-02-hero-headline.png"
+    },
+    {
+      "index": 3,
+      "id": "feature-panel",
+      "title": "Illustrative demo: PostHog AI investigates falling pa...",
+      "description": "Interactive Feature & Workflow Showcase captured directly from live rendered DOM state via DemoCI.",
+      "selector": "div > article > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(1)",
+      "image": "assets/step-03-feature-panel.png"
+    },
+    {
+      "index": 4,
+      "id": "navigation-bar",
+      "title": "Fetch Uber for dogs. The dogs drive. 14 drivers online",
+      "description": "Product Navigation & Key Workflows captured directly from live rendered DOM state via DemoCI.",
+      "selector": "div > div > section > div:nth-of-type(1) > div > div:nth-of-type(2) > div > div > div > header",
+      "image": "assets/step-04-navigation-bar.png"
+    }
+  ]
+}
