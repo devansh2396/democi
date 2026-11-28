@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "1.0",
+  "generator": "democi@0.1.0",
+  "name": "Cal.com — Live Product Tour",
+  "description": "Auto-captured from https://cal.com/ via DemoCI",
+  "generatedAt": "2026-11-28T12:59:46.013Z",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "hideWatermark": false,
+  "cta": {
+    "label": "Wire Into Your CI Free",
+    "url": "https://devansh2396.github.io/democi/",
+    "captureEmail": false,
+    "webhookUrl": null
+  },
+  "steps": [
+    {
+      "index": 1,
+      "id": "navigation-bar",
+      "title": "Main",
+      "description": "Product Navigation & Key Workflows captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div:nth-of-type(2) > nav",
+      "action": "observe",
+      "url": "https://cal.com/",
+      "screenshot": "assets/step-01-navigation-bar.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 24,
+        "y": 8,
+        "width": 1232,
+        "height": 64,
+        "cx": 640,
+        "cy": 40,
+        "normX": 0.01875,
+        "normY": 0.01,
+        "normW": 0.9625,
+        "normH": 0.08,
+        "normCx": 0.5,
+        "normCy": 0.05,
+        "zoom": 1.3,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 2,
+      "id": "primary-cta",
+      "title": "Products",
+      "description": "Primary Hero Call-to-Action captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div:nth-of-type(2) > nav > div:nth-of-type(2) > nav > ul > li:nth-of-type(2) > button",
+      "action": "observe",
+      "url": "https://cal.com/",
+      "screenshot": "assets/step-02-primary-cta.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 187,
+        "y": 22,
+        "width": 104.27,
+        "height": 36,
+        "cx": 239.13,
+        "cy": 40,
+        "normX": 0.14609375,
+        "normY": 0.0275,
+        "normW": 0.08145751953125,
+        "normH": 0.045,
+        "normCx": 0.186822509765625,
+        "normCy": 0.05,
+        "zoom": 1.55,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 3,
+      "id": "hero-headline",
+      "title": "Where people find the time to meet",
+      "description": "Core Value Proposition captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > main > div > section:nth-of-type(1) > h1",
+      "action": "observe",
+      "url": "https://cal.com/",
+      "screenshot": "assets/step-03-hero-headline.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 150,
+        "y": 300,
+        "width": 980,
+        "height": 172.78,
+        "cx": 640,
+        "cy": 386.39,
+        "normX": 0.1171875,
+        "normY": 0.375,
+        "normW": 0.765625,
+        "normH": 0.2159765625,
+        "normCx": 0.5,
+        "normCy": 0.48298828125,
+        "zoom": 1.32,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 4,
+      "id": "feature-panel",
+      "title": "The fastest-growing companies use Cal.com for schedul...",
+      "description": "Interactive Feature & Workflow Showcase captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > main > div > section:nth-of-type(2) > div > section",
+      "action": "observe",
+      "url": "https://cal.com/",
+      "screenshot": "assets/step-04-feature-panel.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 14,
+        "y": 343.78,
+        "width": 1252,
+        "height": 192,
+        "cx": 640,
+        "cy": 439.78,
+        "normX": 0.0109375,
+        "normY": 0.4297265625,
+        "normW": 0.978125,
+        "normH": 0.24,
+        "normCx": 0.5,
+        "normCy": 0.5497265625,
+        "zoom": 1.35,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "Cal.com — Live Product Tour",
+  "generatedAt": "2026-11-28T12:59:46.013Z",
+  "steps": [
+    {
+      "index": 1,
+      "id": "navigation-bar",
+      "title": "Main",
+      "description": "Product Navigation & Key Workflows captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div:nth-of-type(2) > nav",
+      "image": "assets/step-01-navigation-bar.png"
+    },
+    {
+      "index": 2,
+      "id": "primary-cta",
+      "title": "Products",
+      "description": "Primary Hero Call-to-Action captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div:nth-of-type(2) > nav > div:nth-of-type(2) > nav > ul > li:nth-of-type(2) > button",
+      "image": "assets/step-02-primary-cta.png"
+    },
+    {
+      "index": 3,
+      "id": "hero-headline",
+      "title": "Where people find the time to meet",
+      "description": "Core Value Proposition captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > main > div > section:nth-of-type(1) > h1",
+      "image": "assets/step-03-hero-headline.png"
+    },
+    {
+      "index": 4,
+      "id": "feature-panel",
+      "title": "The fastest-growing companies use Cal.com for schedul...",
+      "description": "Interactive Feature & Workflow Showcase captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > main > div > section:nth-of-type(2) > div > section",
+      "image": "assets/step-04-feature-panel.png"
+    }
+  ]
+}
