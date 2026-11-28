@@ -1,0 +1,46 @@
+name: "DemoCI — Auto-Updating Product Demos & Docs"
+author: "DemoCI"
+description: "Compile Playwright or YAML specs into auto-updating interactive product tours, zoom videos, and docs in CI."
+branding:
+  icon: "play-circle"
+  color: "green"
+inputs:
+  spec:
+    description: "Path to democi.yml specification file"
+    required: false
+    default: "democi.yml"
+  out-dir:
+    description: "Output directory for tour, video, and docs artifacts"
+    required: false
+    default: "democi-out"
+  skip-video:
+    description: "Set to 'true' to skip MP4 rendering"
+    required: false
+    default: "false"
+outputs:
+  tour-path:
+    description: "Generated interactive tour directory"
+    value: ${{ steps.run-democi.outputs.tour_path }}
+runs:
+  using: "composite"
+  steps:
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: "20"
+    - name: Install DemoCI runtime and Chromium
+      shell: bash
+      run: |
+        cd "${{ github.action_path }}"
+        npm ci --omit=dev
+        npx playwright install chromium
+    - name: Run DemoCI compiler
+      id: run-democi
+      shell: bash
+      run: |
+        VIDEO_FLAG=""
+        if [ "${{ inputs.skip-video }}" = "true" ]; then
+          VIDEO_FLAG="--no-video"
+        fi
+        node "${{ github.action_path }}/bin/democi.mjs" run "${{ inputs.spec }}" --out "${{ inputs.out-dir }}" $VIDEO_FLAG
+        echo "tour_path=${{ inputs.out-dir }}/tour" >> "$GITHUB_OUTPUT"

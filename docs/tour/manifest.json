@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "1.0",
+  "generator": "democi@0.1.0",
+  "name": "DemoCI Live Studio Walkthrough",
+  "description": "Real dogfooded DemoCI capture exercising the interactive playground, generated YAML/Action view, and pricing tiers.",
+  "generatedAt": "2026-11-28T09:47:26.096Z",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "hideWatermark": false,
+  "cta": {
+    "label": "Request Free Custom Demo",
+    "url": "https://github.com/devansh2396/democi/issues/new?title=Free+DemoCI+Tour+Request&body=App+URL%3A+%0AFlow+to+capture%3A+",
+    "captureEmail": true,
+    "webhookUrl": null
+  },
+  "steps": [
+    {
+      "index": 1,
+      "id": "switch-pricing-tpl",
+      "title": "Select any SaaS workflow template",
+      "description": "Pick a starter workflow or edit CSS selectors and callout copy with zero login required.",
+      "selector": "[data-testid=\"tpl-pricing\"]",
+      "action": "click",
+      "url": "http://localhost:3099/",
+      "screenshot": "assets/step-01-switch-pricing-tpl.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 980.83,
+        "y": 384.84,
+        "width": 134.42,
+        "height": 30,
+        "cx": 1048.04,
+        "cy": 399.84,
+        "normX": 0.76627197265625,
+        "normY": 0.4810546875,
+        "normW": 0.10501708984375,
+        "normH": 0.0375,
+        "normCx": 0.818780517578125,
+        "normCy": 0.4998046875,
+        "zoom": 1.85,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 2,
+      "id": "inspect-github-action",
+      "title": "Generate YAML, Playwright SDK & GitHub Action",
+      "description": "Every push re-runs capture in CI so interactive tours, MP4 zoom videos, and Markdown docs never rot.",
+      "selector": "[data-testid=\"out-action\"]",
+      "action": "click",
+      "url": "http://localhost:3099/",
+      "screenshot": "assets/step-02-inspect-github-action.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 973.41,
+        "y": 497.84,
+        "width": 105.81,
+        "height": 24.5,
+        "cx": 1026.31,
+        "cy": 510.09,
+        "normX": 0.7604736328125,
+        "normY": 0.6223046875,
+        "normW": 0.082666015625,
+        "normH": 0.030625,
+        "normCx": 0.801806640625,
+        "normCy": 0.6376171875,
+        "zoom": 1.85,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 3,
+      "id": "compare-team-pricing",
+      "title": "Unlimited Team seats without Navattic pricing shock",
+      "description": "Self-hostable static bundles, PII selector masking, and transparent flat tiers starting at $24.50/mo Founding.",
+      "selector": "[data-testid=\"plan-card-team\"]",
+      "action": "observe",
+      "url": "http://localhost:3099/",
+      "screenshot": "assets/step-03-compare-team-pricing.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 650,
+        "y": 166.84,
+        "width": 261,
+        "height": 467,
+        "cx": 780.5,
+        "cy": 400.34,
+        "normX": 0.5078125,
+        "normY": 0.2085546875,
+        "normW": 0.20390625,
+        "normH": 0.58375,
+        "normCx": 0.609765625,
+        "normCy": 0.5004296875,
+        "zoom": 1.15,
+        "placement": "right",
+        "hasTargetBox": true
+      }
+    }
+  ]
+}

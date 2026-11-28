@@ -1,0 +1,46 @@
+{
+  "name": "democi",
+  "version": "0.1.0",
+  "description": "Demo-as-Code: Turn Playwright scripts or YAML specs into self-updating interactive product tours, auto-zoom videos, and Markdown docs in CI.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "bin": {
+    "democi": "./bin/democi.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "action.yml",
+    "README.md"
+  ],
+  "exports": {
+    ".": "./src/index.mjs",
+    "./sdk": "./src/sdk.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/democi.test.mjs"
+  },
+  "keywords": [
+    "playwright",
+    "product-demo",
+    "interactive-demo",
+    "documentation",
+    "screenshots",
+    "demo-as-code",
+    "github-action"
+  ],
+  "author": "Devansh Agrawal <futurewealth.ailab@gmail.com>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "playwright": "^1.59.0",
+    "yaml": "^2.7.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/devansh2396/democi.git"
+  },
+  "homepage": "https://devansh2396.github.io/democi/"
+}

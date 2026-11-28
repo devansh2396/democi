@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DemoCI — Auto-Updating Product Tours, Zoom Videos & Docs from Playwright CI</title>
+  <meta name="description" content="Turn one Playwright test or 10-line YAML spec into self-updating interactive product tours, auto-zoom MP4 demo videos, and annotated Markdown docs on every git push." />
+  <meta property="og:title" content="DemoCI — Interactive product demos that never rot." />
+  <meta property="og:description" content="One Playwright run -> Interactive spotlight tour + H.264 auto-zoom MP4 + Markdown docs. Replace $500/mo manual demo tools." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://devansh2396.github.io/democi/" />
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #111116;
+      --panel: #16161d;
+      --border: #27272a;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --cyan: #22d3ee;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 50% -10%, rgba(16, 185, 129, 0.16), transparent 45%), var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(9, 9, 11, 0.88); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
+    .dot { width: 10px; height: 10px; border-radius: 999px; background: var(--emerald); display: inline-block; }
+    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 14px; color: var(--muted); }
+    .nav-links a:hover { color: #fff; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; border: none; transition: 0.15s;
+    }
+    .btn-primary { background: var(--emerald); color: #052e16; }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-secondary { background: var(--panel); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: #52525b; }
+    .hero { padding: 64px 0 40px; text-align: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px;
+      border-radius: 999px; border: 1px solid rgba(16, 185, 129, 0.4);
+      background: var(--emerald-soft); color: #34d399;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    h1 {
+      margin: 20px auto 0; max-width: 820px;
+      font-size: clamp(32px, 5vw, 54px); font-weight: 900; line-height: 1.08; letter-spacing: -0.03em;
+    }
+    .lead {
+      margin: 18px auto 0; max-width: 680px; color: var(--muted); font-size: 18px;
+    }
+    .cta-row {
+      margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+    }
+    .cli-box {
+      margin: 28px auto 0; max-width: 640px;
+      background: #0d1117; border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: #e4e4e7;
+    }
+    .copy-btn {
+      background: var(--panel); color: #d4d4d8; border: 1px solid var(--border);
+      padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; flex-shrink: 0;
+    }
+    .showcase { margin-top: 40px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; }
+    .tabs {
+      display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px;
+      background: var(--panel); border-bottom: 1px solid var(--border);
+    }
+    .tab-btn {
+      padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 700;
+      border: 1px solid var(--border); background: #09090b; color: #d4d4d8; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--emerald); color: #052e16; border-color: var(--emerald); }
+    .stage { padding: 18px; }
+    .aspect { width: 100%; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #000; }
+    .aspect iframe, .aspect video { width: 100%; height: 100%; border: 0; object-fit: contain; display: block; }
+    pre {
+      margin: 0; padding: 18px; border-radius: 12px; border: 1px solid var(--border); background: #09090b;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; overflow-x: auto; white-space: pre-wrap; color: #d4d4d8;
+      max-height: 460px; overflow-y: auto;
+    }
+    section { padding: 56px 0; }
+    h2 { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 10px; }
+    .subhead { color: var(--muted); margin: 0 0 28px; font-size: 15px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .card.featured { border-color: rgba(16, 185, 129, 0.6); box-shadow: 0 0 36px rgba(16, 185, 129, 0.1); }
+    .price { font-size: 34px; font-weight: 900; margin: 12px 0 4px; }
+    .price small { font-size: 14px; font-weight: 500; color: var(--muted); }
+    .strike { font-size: 13px; color: #71717a; text-decoration: line-through; }
+    ul { padding-left: 18px; margin: 14px 0 22px; color: #d4d4d8; font-size: 14px; }
+    li { margin-bottom: 8px; }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; font-size: 14px; }
+    th, td { padding: 14px 16px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: var(--panel); color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+    footer { border-top: 1px solid var(--border); padding: 32px 0; color: var(--muted); font-size: 13px; text-align: center; }
+    .hidden { display: none; }
+    @media (max-width: 640px) { .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand"><span class="dot"></span> DemoCI</a>
+      <div class="nav-links">
+        <a href="#showcase">Live Outputs</a>
+        <a href="#quickstart">CI Setup</a>
+        <a href="#pricing">Pricing</a>
+        <a href="https://github.com/devansh2396/democi" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <a href="https://github.com/devansh2396/democi/issues/new?title=Free+DemoCI+Tour+Request&body=App+URL%3A+%0AFlow+to+capture%3A+" target="_blank" rel="noopener" class="btn btn-primary">Free Demo in 60s</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill">Open-Source MIT CLI &bull; Demo-as-Code</div>
+      <h1>Your product demos rot every sprint. Automate them in CI.</h1>
+      <p class="lead">
+        Compile Playwright UI tests or a 10-line YAML spec on every <code>git push</code> into a self-hostable spotlight HTML tour, 30fps auto-zoom MP4 video, and Markdown guide.
+      </p>
+      <div class="cta-row">
+        <a href="https://github.com/devansh2396/democi/issues/new?title=Free+DemoCI+Tour+Request&body=App+URL%3A+%0AFlow+to+capture%3A+" target="_blank" rel="noopener" class="btn btn-primary">
+          Drop Your URL &rarr; Get a Free Tour + MP4
+        </a>
+        <a href="https://github.com/devansh2396/democi" target="_blank" rel="noopener" class="btn btn-secondary">
+          Star & Clone on GitHub
+        </a>
+      </div>
+      <div class="cli-box">
+        <span id="cli-cmd">npx --yes github:devansh2396/democi init && npx --yes github:devansh2396/democi run democi.yml</span>
+        <button type="button" class="copy-btn" onclick="copyText('cli-cmd', this)">Copy</button>
+      </div>
+
+      <div id="showcase" class="showcase">
+        <div class="tabs">
+          <button type="button" class="tab-btn active" onclick="showTab('tour', this)">1. Live Interactive Tour (HTML)</button>
+          <button type="button" class="tab-btn" onclick="showTab('video', this)">2. Auto-Zoom Video (.mp4)</button>
+          <button type="button" class="tab-btn" onclick="showTab('docs', this)">3. Docs Markdown (guide.md)</button>
+          <button type="button" class="tab-btn" onclick="showTab('yaml', this)">4. GitHub Action + YAML</button>
+        </div>
+        <div class="stage">
+          <div id="panel-tour" class="aspect">
+            <iframe src="./tour/index.html" title="DemoCI Interactive Product Tour" allowfullscreen></iframe>
+          </div>
+          <div id="panel-video" class="aspect hidden">
+            <video src="./video/demo.mp4" controls playsinline muted loop></video>
+          </div>
+          <div id="panel-docs" class="hidden">
+            <pre id="docs-pre">Loading ./docs/guide.md ...</pre>
+          </div>
+          <div id="panel-yaml" class="hidden">
+<pre id="action-yaml"># .github/workflows/demo.yml
+name: Update Product Demos
+on:
+  push:
+    branches: [main]
+jobs:
+  democi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: devansh2396/democi@v0.1.0
+        with:
+          spec: democi.yml
+          out-dir: public/demo</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstart">
+      <h2>Why engineering-led SaaS teams switch from Navattic & Storylane</h2>
+      <p class="subhead">Manual browser-extension demos break on every redesign and charge $500–$1,200/mo per bundle. DemoCI lives in Git.</p>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>DemoCI (Demo-as-Code)</th>
+              <th>Navattic / Storylane</th>
+              <th>Supademo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Auto-rebuild on <code>git push</code> / Playwright CI</td>
+              <td style="color:#34d399;font-weight:700;">Yes (Native Playwright SDK & Action)</td>
+              <td>Manual Chrome Extension capture</td>
+              <td>Manual Chrome Extension capture</td>
+            </tr>
+            <tr>
+              <td>Synced Interactive HTML + Auto-Zoom MP4 + Markdown</td>
+              <td style="color:#34d399;font-weight:700;">All 3 in 1 CI command</td>
+              <td>Interactive only (no Markdown/MP4 pipeline)</td>
+              <td>Tour/GIF only</td>
+            </tr>
+            <tr>
+              <td>Zero lock-in self-hostable static export</td>
+              <td style="color:#34d399;font-weight:700;">Yes (`tour/index.html` MIT output)</td>
+              <td>Hosted iframe lock-in (breaks if cancelled)</td>
+              <td>Hosted lock-in</td>
+            </tr>
+            <tr>
+              <td>Team Pricing (5+ editors)</td>
+              <td style="color:#34d399;font-weight:700;">$74.50/mo Founding Unlimited Seats</td>
+              <td>$500–$1,200+/mo seat tiers</td>
+              <td>$350/mo Growth tier</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2>Founding Pilot & Self-Serve Tiers</h2>
+      <p class="subhead">Start free locally via MIT CLI. Lock 50% Founding pricing for managed cloud hosting, analytics & Done-For-You CI setup.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div>
+            <strong>Free Open-Source CLI</strong>
+            <div class="price">$0 <small>forever (MIT)</small></div>
+            <ul>
+              <li>Unlimited local CLI & Playwright SDK runs</li>
+              <li>Interactive HTML tour + H.264 MP4 + Markdown docs</li>
+              <li>PII CSS selector masking</li>
+              <li>Zero lock-in static bundle export</li>
+            </ul>
+          </div>
+          <a href="https://github.com/devansh2396/democi" target="_blank" rel="noopener" class="btn btn-secondary">Clone on GitHub</a>
+        </div>
+
+        <div class="card featured">
+          <div>
+            <span class="pill">50% Founding Offer</span>
+            <div class="price">$24.50 <small>/mo</small></div>
+            <div class="strike">$49/mo regular</div>
+            <ul>
+              <li>Remove "Built with DemoCI" badge</li>
+              <li>500 managed cloud CI builds / mo</li>
+              <li>Custom subdomain & hosted video player</li>
+              <li>CTA lead capture webhook + analytics</li>
+            </ul>
+          </div>
+          <a href="mailto:futurewealth.ailab@gmail.com?subject=DemoCI%20Founding%20Pro%20(%2424.50%2Fmo)" class="btn btn-primary">Claim Founding Pro</a>
+        </div>
+
+        <div class="card">
+          <div>
+            <strong>Founding Team (Unlimited Seats)</strong>
+            <div class="price">$74.50 <small>/mo</small></div>
+            <div class="strike">$149/mo regular</div>
+            <ul>
+              <li>Unlimited product, PMM & Eng seats</li>
+              <li>2,500 managed CI demo builds / mo</li>
+              <li>PR visual-diff preview & Slack alerts</li>
+              <li>Hands-on Done-For-You Playwright integration</li>
+            </ul>
+          </div>
+          <a href="mailto:futurewealth.ailab@gmail.com?subject=DemoCI%20Founding%20Team%20(%2474.50%2Fmo)" class="btn btn-secondary">Book Team Setup</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      DemoCI &bull; Built in India for global SaaS & engineering teams &bull;
+      <a href="https://github.com/devansh2396/democi" style="color:#34d399;">github.com/devansh2396/democi</a> &bull;
+      <a href="mailto:futurewealth.ailab@gmail.com" style="color:#34d399;">futurewealth.ailab@gmail.com</a>
+    </div>
+  </footer>
+
+  <script>
+    function showTab(id, btn) {
+      ['tour', 'video', 'docs', 'yaml'].forEach(function (name) {
+        document.getElementById('panel-' + name).classList.toggle('hidden', name !== id);
+      });
+      document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+    }
+    function copyText(id, btn) {
+      var text = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(text).then(function () {
+        var old = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = old; }, 1400);
+      });
+    }
+    fetch('./docs/guide.md')
+      .then(function (r) { return r.ok ? r.text() : 'Run democi run to generate docs/guide.md.'; })
+      .then(function (txt) { document.getElementById('docs-pre').textContent = txt; })
+      .catch(function () {});
+  </script>
+</body>
+</html>

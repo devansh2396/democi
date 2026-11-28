@@ -1,0 +1,30 @@
+{
+  "name": "DemoCI Live Studio Walkthrough",
+  "generatedAt": "2026-11-28T09:47:26.096Z",
+  "steps": [
+    {
+      "index": 1,
+      "id": "switch-pricing-tpl",
+      "title": "Select any SaaS workflow template",
+      "description": "Pick a starter workflow or edit CSS selectors and callout copy with zero login required.",
+      "selector": "[data-testid=\"tpl-pricing\"]",
+      "image": "assets/step-01-switch-pricing-tpl.png"
+    },
+    {
+      "index": 2,
+      "id": "inspect-github-action",
+      "title": "Generate YAML, Playwright SDK & GitHub Action",
+      "description": "Every push re-runs capture in CI so interactive tours, MP4 zoom videos, and Markdown docs never rot.",
+      "selector": "[data-testid=\"out-action\"]",
+      "image": "assets/step-02-inspect-github-action.png"
+    },
+    {
+      "index": 3,
+      "id": "compare-team-pricing",
+      "title": "Unlimited Team seats without Navattic pricing shock",
+      "description": "Self-hostable static bundles, PII selector masking, and transparent flat tiers starting at $24.50/mo Founding.",
+      "selector": "[data-testid=\"plan-card-team\"]",
+      "image": "assets/step-03-compare-team-pricing.png"
+    }
+  ]
+}
