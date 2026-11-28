@@ -19,7 +19,7 @@
 
   var iframe = document.createElement('iframe');
   iframe.src = src;
-  iframe.title = "Fast and reliable end-to-end testing for modern web apps — Live Product Tour";
+  iframe.title = "Playwright — Live Product Tour";
   iframe.loading = 'lazy';
   iframe.allow = 'fullscreen';
   iframe.style.width = '100%';

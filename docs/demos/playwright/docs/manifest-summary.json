@@ -1,14 +1,38 @@
 {
-  "name": "Fast and reliable end-to-end testing for modern web apps — Live Product Tour",
-  "generatedAt": "2026-11-28T11:26:11.361Z",
+  "name": "Playwright — Live Product Tour",
+  "generatedAt": "2026-11-28T11:27:39.169Z",
   "steps": [
     {
       "index": 1,
+      "id": "navigation-bar",
+      "title": "Main",
+      "description": "Product Navigation & Key Workflows captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div > nav",
+      "image": "assets/step-01-navigation-bar.png"
+    },
+    {
+      "index": 2,
+      "id": "primary-cta",
+      "title": "Search (Meta+k)",
+      "description": "Primary Hero Call-to-Action captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div > nav > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > button",
+      "image": "assets/step-02-primary-cta.png"
+    },
+    {
+      "index": 3,
       "id": "hero-headline",
       "title": "Playwright enables reliable web automation for testin...",
       "description": "Core Value Proposition captured directly from live rendered DOM state via DemoCI.",
       "selector": "body > div > div:nth-of-type(2) > header > div > h1",
-      "image": "assets/step-01-hero-headline.png"
+      "image": "assets/step-03-hero-headline.png"
+    },
+    {
+      "index": 4,
+      "id": "feature-panel",
+      "title": "Playwright Test Full-featured test runner with auto-w...",
+      "description": "Interactive Feature & Workflow Showcase captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div > div:nth-of-type(2) > main > section:nth-of-type(1)",
+      "image": "assets/step-04-feature-panel.png"
     }
   ]
 }

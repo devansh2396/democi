@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0",
   "generator": "democi@0.1.0",
-  "name": "Fast and reliable end-to-end testing for modern web apps — Live Product Tour",
+  "name": "Playwright — Live Product Tour",
   "description": "Auto-captured from https://playwright.dev/ via DemoCI",
-  "generatedAt": "2026-11-28T11:26:11.361Z",
+  "generatedAt": "2026-11-28T11:27:39.169Z",
   "viewport": {
     "width": 1280,
     "height": 800
@@ -18,13 +18,75 @@
   "steps": [
     {
       "index": 1,
+      "id": "navigation-bar",
+      "title": "Main",
+      "description": "Product Navigation & Key Workflows captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div > nav",
+      "action": "observe",
+      "url": "https://playwright.dev/",
+      "screenshot": "assets/step-01-navigation-bar.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 60,
+        "cx": 640,
+        "cy": 30,
+        "normX": 0,
+        "normY": 0,
+        "normW": 1,
+        "normH": 0.075,
+        "normCx": 0.5,
+        "normCy": 0.0375,
+        "zoom": 1.3,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 2,
+      "id": "primary-cta",
+      "title": "Search (Meta+k)",
+      "description": "Primary Hero Call-to-Action captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div > nav > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > button",
+      "action": "observe",
+      "url": "https://playwright.dev/",
+      "screenshot": "assets/step-02-primary-cta.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 1101.89,
+        "y": 11,
+        "width": 162.11,
+        "height": 38,
+        "cx": 1182.95,
+        "cy": 30,
+        "normX": 0.86085205078125,
+        "normY": 0.01375,
+        "normW": 0.12664794921875,
+        "normH": 0.0475,
+        "normCx": 0.924176025390625,
+        "normCy": 0.0375,
+        "zoom": 1.55,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 3,
       "id": "hero-headline",
       "title": "Playwright enables reliable web automation for testin...",
       "description": "Core Value Proposition captured directly from live rendered DOM state via DemoCI.",
       "selector": "body > div > div:nth-of-type(2) > header > div > h1",
       "action": "observe",
       "url": "https://playwright.dev/",
-      "screenshot": "assets/step-01-hero-headline.png",
+      "screenshot": "assets/step-03-hero-headline.png",
       "viewport": {
         "width": 1280,
         "height": 800
@@ -44,6 +106,37 @@
         "normCy": 0.315625,
         "zoom": 1.32,
         "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 4,
+      "id": "feature-panel",
+      "title": "Playwright Test Full-featured test runner with auto-w...",
+      "description": "Interactive Feature & Workflow Showcase captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div > div:nth-of-type(2) > main > section:nth-of-type(1)",
+      "action": "observe",
+      "url": "https://playwright.dev/",
+      "screenshot": "assets/step-04-feature-panel.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 0,
+        "y": 422,
+        "width": 1280,
+        "height": 378,
+        "cx": 640,
+        "cy": 611,
+        "normX": 0,
+        "normY": 0.5275,
+        "normW": 1,
+        "normH": 0.4725,
+        "normCx": 0.5,
+        "normCy": 0.76375,
+        "zoom": 1.35,
+        "placement": "top",
         "hasTargetBox": true
       }
     }
