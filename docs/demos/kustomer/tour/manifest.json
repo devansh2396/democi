@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "1.0",
+  "generator": "democi@0.2.1",
+  "name": "Kustomer — Live Product Tour",
+  "description": "Auto-captured from https://kustomer.com/product-tour via DemoCI",
+  "generatedAt": "2026-12-03T04:35:22.870Z",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "hideWatermark": false,
+  "cta": {
+    "label": "Wire Into Your CI Free",
+    "url": "https://devansh2396.github.io/democi/",
+    "captureEmail": false,
+    "webhookUrl": null
+  },
+  "steps": [
+    {
+      "index": 1,
+      "id": "navigation-bar",
+      "title": "Platform Solutions Why Kustomer Resources Pricing Log...",
+      "description": "Product Navigation & Key Workflows captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > header",
+      "action": "observe",
+      "url": "https://www.kustomer.com/product-tour/",
+      "screenshot": "assets/step-01-navigation-bar.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 80,
+        "cx": 640,
+        "cy": 40,
+        "normX": 0,
+        "normY": 0,
+        "normW": 1,
+        "normH": 0.1,
+        "normCx": 0.5,
+        "normCy": 0.05,
+        "zoom": 1.3,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 2,
+      "id": "primary-cta",
+      "title": "Platform",
+      "description": "Primary Hero Call-to-Action captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > header > div > nav > div:nth-of-type(1) > button",
+      "action": "observe",
+      "url": "https://www.kustomer.com/product-tour/",
+      "screenshot": "assets/step-02-primary-cta.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 458.98,
+        "y": 21.5,
+        "width": 100.45,
+        "height": 37,
+        "cx": 509.21,
+        "cy": 40,
+        "normX": 0.35858154296875,
+        "normY": 0.026875,
+        "normW": 0.07847900390625,
+        "normH": 0.04625,
+        "normCx": 0.397821044921875,
+        "normCy": 0.05,
+        "zoom": 1.55,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 3,
+      "id": "hero-headline",
+      "title": "See Kustomer in Action",
+      "description": "Core Value Proposition captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > main > div > section:nth-of-type(1) > div > div:nth-of-type(1) > h1",
+      "action": "observe",
+      "url": "https://www.kustomer.com/product-tour/",
+      "screenshot": "assets/step-03-hero-headline.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 349.58,
+        "y": 155,
+        "width": 580.83,
+        "height": 68.19,
+        "cx": 639.99,
+        "cy": 189.09,
+        "normX": 0.27310791015625,
+        "normY": 0.19375,
+        "normW": 0.45377197265625,
+        "normH": 0.085234375,
+        "normCx": 0.499993896484375,
+        "normCy": 0.2363671875,
+        "zoom": 1.32,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 4,
+      "id": "feature-panel",
+      "title": "Empowering innovators and industry trailblazers",
+      "description": "Interactive Feature & Workflow Showcase captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > main > div > section:nth-of-type(3)",
+      "action": "observe",
+      "url": "https://www.kustomer.com/product-tour/",
+      "screenshot": "assets/step-04-feature-panel.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 0,
+        "y": 234.33,
+        "width": 1280,
+        "height": 431.17,
+        "cx": 640,
+        "cy": 449.91,
+        "normX": 0,
+        "normY": 0.29291015625,
+        "normW": 1,
+        "normH": 0.53896484375,
+        "normCx": 0.5,
+        "normCy": 0.562392578125,
+        "zoom": 1.35,
+        "placement": "top",
+        "hasTargetBox": true
+      }
+    }
+  ]
+}
