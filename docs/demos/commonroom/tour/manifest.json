@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0",
+  "generator": "democi@0.2.1",
+  "name": "Common Room — Live Product Tour",
+  "description": "Auto-captured from https://commonroom.io/tour via DemoCI",
+  "generatedAt": "2026-12-03T04:25:49.471Z",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "hideWatermark": false,
+  "cta": {
+    "label": "Wire Into Your CI Free",
+    "url": "https://devansh2396.github.io/democi/",
+    "captureEmail": false,
+    "webhookUrl": null
+  },
+  "steps": [
+    {
+      "index": 1,
+      "id": "primary-cta",
+      "title": "Decline",
+      "description": "Primary Hero Call-to-Action captured directly from live rendered DOM state via DemoCI.",
+      "selector": "#gatsby-focus-wrapper > div > div:nth-of-type(4) > div:nth-of-type(2) > button:nth-of-type(1)",
+      "action": "observe",
+      "url": "https://www.commonroom.io/tour/",
+      "screenshot": "assets/step-01-primary-cta.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 904.02,
+        "y": 751,
+        "width": 81.88,
+        "height": 32,
+        "cx": 944.95,
+        "cy": 767,
+        "normX": 0.70626220703125,
+        "normY": 0.93875,
+        "normW": 0.06396484375,
+        "normH": 0.04,
+        "normCx": 0.73824462890625,
+        "normCy": 0.95875,
+        "zoom": 1.55,
+        "placement": "top",
+        "hasTargetBox": true
+      }
+    }
+  ]
+}

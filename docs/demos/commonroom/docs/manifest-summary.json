@@ -1,0 +1,14 @@
+{
+  "name": "Common Room — Live Product Tour",
+  "generatedAt": "2026-12-03T04:25:49.471Z",
+  "steps": [
+    {
+      "index": 1,
+      "id": "primary-cta",
+      "title": "Decline",
+      "description": "Primary Hero Call-to-Action captured directly from live rendered DOM state via DemoCI.",
+      "selector": "#gatsby-focus-wrapper > div > div:nth-of-type(4) > div:nth-of-type(2) > button:nth-of-type(1)",
+      "image": "assets/step-01-primary-cta.png"
+    }
+  ]
+}
