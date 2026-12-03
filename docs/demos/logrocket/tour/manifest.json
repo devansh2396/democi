@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "1.0",
+  "generator": "democi@0.2.1",
+  "name": "LogRocket — Live Product Tour",
+  "description": "Auto-captured from https://logrocket.com/ via DemoCI",
+  "generatedAt": "2026-12-03T04:34:02.869Z",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "hideWatermark": false,
+  "cta": {
+    "label": "Wire Into Your CI Free",
+    "url": "https://devansh2396.github.io/democi/",
+    "captureEmail": false,
+    "webhookUrl": null
+  },
+  "steps": [
+    {
+      "index": 1,
+      "id": "navigation-bar",
+      "title": "LogRocket Products Solutions Pricing Customers Blog D...",
+      "description": "Product Navigation & Key Workflows captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div > header",
+      "action": "observe",
+      "url": "https://logrocket.com/",
+      "screenshot": "assets/step-01-navigation-bar.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 88,
+        "cx": 640,
+        "cy": 44,
+        "normX": 0,
+        "normY": 0,
+        "normW": 1,
+        "normH": 0.11,
+        "normCx": 0.5,
+        "normCy": 0.055,
+        "zoom": 1.3,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 2,
+      "id": "primary-cta",
+      "title": "Log in",
+      "description": "Primary Hero Call-to-Action captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div > header > nav > div:nth-of-type(4) > div > a:nth-of-type(1) > button",
+      "action": "observe",
+      "url": "https://logrocket.com/",
+      "screenshot": "assets/step-02-primary-cta.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 1031.92,
+        "y": 22.75,
+        "width": 89.25,
+        "height": 42.5,
+        "cx": 1076.55,
+        "cy": 44,
+        "normX": 0.80618896484375,
+        "normY": 0.0284375,
+        "normW": 0.0697265625,
+        "normH": 0.053125,
+        "normCx": 0.84105224609375,
+        "normCy": 0.055,
+        "zoom": 1.55,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 3,
+      "id": "hero-headline",
+      "title": "AI session replay that catches issues before your use...",
+      "description": "Core Value Proposition captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div > main > div > section:nth-of-type(1) > div:nth-of-type(1) > div > div:nth-of-type(1) > div:nth-of-type(1) > div > h1",
+      "action": "observe",
+      "url": "https://logrocket.com/",
+      "screenshot": "assets/step-03-hero-headline.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 40,
+        "y": 177,
+        "width": 575,
+        "height": 182.25,
+        "cx": 327.5,
+        "cy": 268.13,
+        "normX": 0.03125,
+        "normY": 0.22125,
+        "normW": 0.44921875,
+        "normH": 0.2278125,
+        "normCx": 0.255859375,
+        "normCy": 0.33515625,
+        "zoom": 1.32,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 4,
+      "id": "feature-panel",
+      "title": "Galileo AI Meet Galileo, the AI that watches every se...",
+      "description": "Interactive Feature & Workflow Showcase captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div > main > div > section:nth-of-type(2)",
+      "action": "observe",
+      "url": "https://logrocket.com/",
+      "screenshot": "assets/step-04-feature-panel.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 0,
+        "y": 271.67,
+        "width": 1280,
+        "height": 356.19,
+        "cx": 640,
+        "cy": 449.77,
+        "normX": 0,
+        "normY": 0.33958984375,
+        "normW": 1,
+        "normH": 0.445234375,
+        "normCx": 0.5,
+        "normCy": 0.56220703125,
+        "zoom": 1.35,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    }
+  ]
+}

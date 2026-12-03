@@ -1,0 +1,38 @@
+{
+  "name": "LogRocket — Live Product Tour",
+  "generatedAt": "2026-12-03T04:34:02.869Z",
+  "steps": [
+    {
+      "index": 1,
+      "id": "navigation-bar",
+      "title": "LogRocket Products Solutions Pricing Customers Blog D...",
+      "description": "Product Navigation & Key Workflows captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div > header",
+      "image": "assets/step-01-navigation-bar.png"
+    },
+    {
+      "index": 2,
+      "id": "primary-cta",
+      "title": "Log in",
+      "description": "Primary Hero Call-to-Action captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div > header > nav > div:nth-of-type(4) > div > a:nth-of-type(1) > button",
+      "image": "assets/step-02-primary-cta.png"
+    },
+    {
+      "index": 3,
+      "id": "hero-headline",
+      "title": "AI session replay that catches issues before your use...",
+      "description": "Core Value Proposition captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div > main > div > section:nth-of-type(1) > div:nth-of-type(1) > div > div:nth-of-type(1) > div:nth-of-type(1) > div > h1",
+      "image": "assets/step-03-hero-headline.png"
+    },
+    {
+      "index": 4,
+      "id": "feature-panel",
+      "title": "Galileo AI Meet Galileo, the AI that watches every se...",
+      "description": "Interactive Feature & Workflow Showcase captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div > main > div > section:nth-of-type(2)",
+      "image": "assets/step-04-feature-panel.png"
+    }
+  ]
+}
