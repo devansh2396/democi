@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "1.0",
+  "generator": "democi@0.2.1",
+  "name": "Monte Carlo — Live Product Tour",
+  "description": "Auto-captured from https://montecarlodata.com/tour via DemoCI",
+  "generatedAt": "2026-12-03T04:23:48.987Z",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "hideWatermark": false,
+  "cta": {
+    "label": "Wire Into Your CI Free",
+    "url": "https://devansh2396.github.io/democi/",
+    "captureEmail": false,
+    "webhookUrl": null
+  },
+  "steps": [
+    {
+      "index": 1,
+      "id": "navigation-bar",
+      "title": "Platform Solutions Resources Company Pricing Login Ta...",
+      "description": "Product Navigation & Key Workflows captured directly from live rendered DOM state via DemoCI.",
+      "selector": "#app > header",
+      "action": "observe",
+      "url": "https://montecarlo.ai/tour-the-data-observability-platform",
+      "screenshot": "assets/step-01-navigation-bar.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 0,
+        "y": 36,
+        "width": 1280,
+        "height": 90,
+        "cx": 640,
+        "cy": 81,
+        "normX": 0,
+        "normY": 0.045,
+        "normW": 1,
+        "normH": 0.1125,
+        "normCx": 0.5,
+        "normCy": 0.10125,
+        "zoom": 1.3,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 2,
+      "id": "hero-headline",
+      "title": "Tour The Data Observability Platform",
+      "description": "Core Value Proposition captured directly from live rendered DOM state via DemoCI.",
+      "selector": "#hero-block_1c9dbb71fc60b1b7963688beccb226ec > div > div > div > h1",
+      "action": "observe",
+      "url": "https://montecarlo.ai/tour-the-data-observability-platform",
+      "screenshot": "assets/step-02-hero-headline.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 193.94,
+        "y": 206,
+        "width": 892.11,
+        "height": 149.5,
+        "cx": 639.99,
+        "cy": 280.75,
+        "normX": 0.151513671875,
+        "normY": 0.2575,
+        "normW": 0.69696044921875,
+        "normH": 0.186875,
+        "normCx": 0.499993896484375,
+        "normCy": 0.3509375,
+        "zoom": 1.32,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 3,
+      "id": "primary-cta",
+      "title": "Detect.",
+      "description": "Primary Hero Call-to-Action captured directly from live rendered DOM state via DemoCI.",
+      "selector": "#cards-block-block_84f70de70cdeaf700f12f299a7af2a0b > div > div:nth-of-type(1) > div > div:nth-of-type(2) > div:nth-of-type(1) > a",
+      "action": "observe",
+      "url": "https://montecarlo.ai/tour-the-data-observability-platform",
+      "screenshot": "assets/step-03-primary-cta.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 151.45,
+        "y": 383.27,
+        "width": 226,
+        "height": 34.06,
+        "cx": 264.45,
+        "cy": 400.3,
+        "normX": 0.11832275390625,
+        "normY": 0.47908203125,
+        "normW": 0.1765625,
+        "normH": 0.042578125,
+        "normCx": 0.20660400390625,
+        "normCy": 0.50037109375,
+        "zoom": 1.55,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 4,
+      "id": "feature-panel",
+      "title": "Ready to start trusting your data? Talk to us!",
+      "description": "Interactive Feature & Workflow Showcase captured directly from live rendered DOM state via DemoCI.",
+      "selector": "#banner-cta-block_cb2e10a8db5520b45c3a50ea07d7bec5",
+      "action": "observe",
+      "url": "https://montecarlo.ai/tour-the-data-observability-platform",
+      "screenshot": "assets/step-04-feature-panel.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 0,
+        "y": 514.98,
+        "width": 1280,
+        "height": 284.91,
+        "cx": 640,
+        "cy": 657.44,
+        "normX": 0,
+        "normY": 0.64373046875,
+        "normW": 1,
+        "normH": 0.3561328125,
+        "normCx": 0.5,
+        "normCy": 0.821796875,
+        "zoom": 1.35,
+        "placement": "top",
+        "hasTargetBox": true
+      }
+    }
+  ]
+}

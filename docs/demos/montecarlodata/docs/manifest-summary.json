@@ -1,0 +1,38 @@
+{
+  "name": "Monte Carlo — Live Product Tour",
+  "generatedAt": "2026-12-03T04:23:48.987Z",
+  "steps": [
+    {
+      "index": 1,
+      "id": "navigation-bar",
+      "title": "Platform Solutions Resources Company Pricing Login Ta...",
+      "description": "Product Navigation & Key Workflows captured directly from live rendered DOM state via DemoCI.",
+      "selector": "#app > header",
+      "image": "assets/step-01-navigation-bar.png"
+    },
+    {
+      "index": 2,
+      "id": "hero-headline",
+      "title": "Tour The Data Observability Platform",
+      "description": "Core Value Proposition captured directly from live rendered DOM state via DemoCI.",
+      "selector": "#hero-block_1c9dbb71fc60b1b7963688beccb226ec > div > div > div > h1",
+      "image": "assets/step-02-hero-headline.png"
+    },
+    {
+      "index": 3,
+      "id": "primary-cta",
+      "title": "Detect.",
+      "description": "Primary Hero Call-to-Action captured directly from live rendered DOM state via DemoCI.",
+      "selector": "#cards-block-block_84f70de70cdeaf700f12f299a7af2a0b > div > div:nth-of-type(1) > div > div:nth-of-type(2) > div:nth-of-type(1) > a",
+      "image": "assets/step-03-primary-cta.png"
+    },
+    {
+      "index": 4,
+      "id": "feature-panel",
+      "title": "Ready to start trusting your data? Talk to us!",
+      "description": "Interactive Feature & Workflow Showcase captured directly from live rendered DOM state via DemoCI.",
+      "selector": "#banner-cta-block_cb2e10a8db5520b45c3a50ea07d7bec5",
+      "image": "assets/step-04-feature-panel.png"
+    }
+  ]
+}
