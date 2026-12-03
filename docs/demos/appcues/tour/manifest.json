@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "1.0",
+  "generator": "democi@0.2.1",
+  "name": "Appcues — Live Product Tour",
+  "description": "Auto-captured from https://appcues.com/ via DemoCI",
+  "generatedAt": "2026-12-03T04:32:51.969Z",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "hideWatermark": false,
+  "cta": {
+    "label": "Wire Into Your CI Free",
+    "url": "https://devansh2396.github.io/democi/",
+    "captureEmail": false,
+    "webhookUrl": null
+  },
+  "steps": [
+    {
+      "index": 1,
+      "id": "navigation-bar",
+      "title": "Product Solutions Resources Pricing",
+      "description": "Product Navigation & Key Workflows captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div:nth-of-type(1) > div > div:nth-of-type(1) > nav",
+      "action": "observe",
+      "url": "https://www.appcues.com/",
+      "screenshot": "assets/step-01-navigation-bar.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 312,
+        "y": 20,
+        "width": 580,
+        "height": 64,
+        "cx": 602,
+        "cy": 52,
+        "normX": 0.24375,
+        "normY": 0.025,
+        "normW": 0.453125,
+        "normH": 0.08,
+        "normCx": 0.4703125,
+        "normCy": 0.065,
+        "zoom": 1.3,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 2,
+      "id": "hero-headline",
+      "title": "Turn product behavior into customer growth",
+      "description": "Core Value Proposition captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div:nth-of-type(3) > div > section > div > div:nth-of-type(1) > h1",
+      "action": "observe",
+      "url": "https://www.appcues.com/",
+      "screenshot": "assets/step-02-hero-headline.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 150,
+        "y": 176,
+        "width": 980,
+        "height": 138.25,
+        "cx": 640,
+        "cy": 245.13,
+        "normX": 0.1171875,
+        "normY": 0.22,
+        "normW": 0.765625,
+        "normH": 0.1728125,
+        "normCx": 0.5,
+        "normCy": 0.30640625,
+        "zoom": 1.32,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 3,
+      "id": "primary-cta",
+      "title": "Book a call",
+      "description": "Primary Hero Call-to-Action captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div:nth-of-type(3) > div > section > div > div:nth-of-type(1) > a",
+      "action": "observe",
+      "url": "https://www.appcues.com/",
+      "screenshot": "assets/step-03-primary-cta.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 576.53,
+        "y": 427.84,
+        "width": 126.94,
+        "height": 46,
+        "cx": 640,
+        "cy": 450.84,
+        "normX": 0.4504150390625,
+        "normY": 0.5348046875,
+        "normW": 0.099169921875,
+        "normH": 0.0575,
+        "normCx": 0.5,
+        "normCy": 0.5635546875,
+        "zoom": 1.55,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    }
+  ]
+}

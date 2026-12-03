@@ -1,0 +1,30 @@
+{
+  "name": "Appcues — Live Product Tour",
+  "generatedAt": "2026-12-03T04:32:51.969Z",
+  "steps": [
+    {
+      "index": 1,
+      "id": "navigation-bar",
+      "title": "Product Solutions Resources Pricing",
+      "description": "Product Navigation & Key Workflows captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div:nth-of-type(1) > div > div:nth-of-type(1) > nav",
+      "image": "assets/step-01-navigation-bar.png"
+    },
+    {
+      "index": 2,
+      "id": "hero-headline",
+      "title": "Turn product behavior into customer growth",
+      "description": "Core Value Proposition captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div:nth-of-type(3) > div > section > div > div:nth-of-type(1) > h1",
+      "image": "assets/step-02-hero-headline.png"
+    },
+    {
+      "index": 3,
+      "id": "primary-cta",
+      "title": "Book a call",
+      "description": "Primary Hero Call-to-Action captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div:nth-of-type(3) > div > section > div > div:nth-of-type(1) > a",
+      "image": "assets/step-03-primary-cta.png"
+    }
+  ]
+}
