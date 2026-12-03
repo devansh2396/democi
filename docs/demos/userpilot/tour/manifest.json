@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "1.0",
+  "generator": "democi@0.2.1",
+  "name": "Userpilot — Live Product Tour",
+  "description": "Auto-captured from https://userpilot.com/product via DemoCI",
+  "generatedAt": "2026-12-03T04:31:24.350Z",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "hideWatermark": false,
+  "cta": {
+    "label": "Wire Into Your CI Free",
+    "url": "https://devansh2396.github.io/democi/",
+    "captureEmail": false,
+    "webhookUrl": null
+  },
+  "steps": [
+    {
+      "index": 1,
+      "id": "navigation-bar",
+      "title": "Product AI & Agents Solutions Pricing Enterprise Reso...",
+      "description": "Product Navigation & Key Workflows captured directly from live rendered DOM state via DemoCI.",
+      "selector": "#masthead",
+      "action": "observe",
+      "url": "https://userpilot.com/product/product-analytics/",
+      "screenshot": "assets/step-01-navigation-bar.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 0,
+        "y": 1,
+        "width": 1280,
+        "height": 138,
+        "cx": 640,
+        "cy": 70,
+        "normX": 0,
+        "normY": 0.00125,
+        "normW": 1,
+        "normH": 0.1725,
+        "normCx": 0.5,
+        "normCy": 0.0875,
+        "zoom": 1.3,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 2,
+      "id": "hero-headline",
+      "title": "Understand User Behavior Without Building Reports",
+      "description": "Core Value Proposition captured directly from live rendered DOM state via DemoCI.",
+      "selector": "#main > section:nth-of-type(1) > div:nth-of-type(1) > div > div:nth-of-type(1) > h1",
+      "action": "observe",
+      "url": "https://userpilot.com/product/product-analytics/",
+      "screenshot": "assets/step-02-hero-headline.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 65,
+        "y": 268.59,
+        "width": 560,
+        "height": 151.22,
+        "cx": 345,
+        "cy": 344.2,
+        "normX": 0.05078125,
+        "normY": 0.3357421875,
+        "normW": 0.4375,
+        "normH": 0.1890234375,
+        "normCx": 0.26953125,
+        "normCy": 0.43025390625,
+        "zoom": 1.32,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 3,
+      "id": "primary-cta",
+      "title": "Get a Demo",
+      "description": "Primary Hero Call-to-Action captured directly from live rendered DOM state via DemoCI.",
+      "selector": "#main > section:nth-of-type(1) > div:nth-of-type(1) > div > div:nth-of-type(1) > div:nth-of-type(2) > a:nth-of-type(1)",
+      "action": "observe",
+      "url": "https://userpilot.com/product/product-analytics/",
+      "screenshot": "assets/step-03-primary-cta.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 65,
+        "y": 504.59,
+        "width": 132.05,
+        "height": 51.59,
+        "cx": 131.02,
+        "cy": 530.39,
+        "normX": 0.05078125,
+        "normY": 0.6307421875,
+        "normW": 0.10316162109375,
+        "normH": 0.0644921875,
+        "normCx": 0.102362060546875,
+        "normCy": 0.66298828125,
+        "zoom": 1.55,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 4,
+      "id": "feature-panel",
+      "title": "Meet Lia, your always-on product analyst",
+      "description": "Interactive Feature & Workflow Showcase captured directly from live rendered DOM state via DemoCI.",
+      "selector": "#main > section:nth-of-type(2) > div > div:nth-of-type(1) > div:nth-of-type(1) > h2",
+      "action": "observe",
+      "url": "https://userpilot.com/product/product-analytics/",
+      "screenshot": "assets/step-04-feature-panel.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 65,
+        "y": 335.33,
+        "width": 363.33,
+        "height": 129.61,
+        "cx": 246.66,
+        "cy": 400.13,
+        "normX": 0.05078125,
+        "normY": 0.41916015625,
+        "normW": 0.28385009765625,
+        "normH": 0.16201171875,
+        "normCx": 0.192706298828125,
+        "normCy": 0.500166015625,
+        "zoom": 1.35,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    }
+  ]
+}
