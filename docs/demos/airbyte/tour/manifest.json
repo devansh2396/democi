@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "1.0",
+  "generator": "democi@0.2.1",
+  "name": "Airbyte — Live Product Tour",
+  "description": "Auto-captured from https://airbyte.com/interactive-demo via DemoCI",
+  "generatedAt": "2026-12-03T04:28:36.687Z",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "hideWatermark": false,
+  "cta": {
+    "label": "Wire Into Your CI Free",
+    "url": "https://devansh2396.github.io/democi/",
+    "captureEmail": false,
+    "webhookUrl": null
+  },
+  "steps": [
+    {
+      "index": 1,
+      "id": "navigation-bar",
+      "title": "PRODUCT SOLUTIONS RESOURCES CONNECTORS DOCS PRICING S...",
+      "description": "Product Navigation & Key Workflows captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div:nth-of-type(1) > div > div:nth-of-type(1) > nav",
+      "action": "observe",
+      "url": "https://airbyte.com/interactive-demo",
+      "screenshot": "assets/step-01-navigation-bar.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 186,
+        "y": 12,
+        "width": 1030,
+        "height": 43.59,
+        "cx": 701,
+        "cy": 33.8,
+        "normX": 0.1453125,
+        "normY": 0.015,
+        "normW": 0.8046875,
+        "normH": 0.0544921875,
+        "normCx": 0.54765625,
+        "normCy": 0.04224609375,
+        "zoom": 1.3,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 2,
+      "id": "hero-headline",
+      "title": "Explore key features and workflows with our interacti...",
+      "description": "Core Value Proposition captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div:nth-of-type(1) > main > div > section > div > div > div > div:nth-of-type(1) > div:nth-of-type(1) > h1",
+      "action": "observe",
+      "url": "https://airbyte.com/interactive-demo",
+      "screenshot": "assets/step-02-hero-headline.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 40,
+        "y": 160,
+        "width": 1200,
+        "height": 135.97,
+        "cx": 640,
+        "cy": 227.98,
+        "normX": 0.03125,
+        "normY": 0.2,
+        "normW": 0.9375,
+        "normH": 0.1699609375,
+        "normCx": 0.5,
+        "normCy": 0.28498046875,
+        "zoom": 1.32,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 3,
+      "id": "feature-panel",
+      "title": "Airtable",
+      "description": "Interactive Feature & Workflow Showcase captured directly from live rendered DOM state via DemoCI.",
+      "selector": "main > div > section > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(1) > a",
+      "action": "observe",
+      "url": "https://airbyte.com/interactive-demo",
+      "screenshot": "assets/step-03-feature-panel.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 40,
+        "y": 423.97,
+        "width": 393.33,
+        "height": 104,
+        "cx": 236.66,
+        "cy": 475.97,
+        "normX": 0.03125,
+        "normY": 0.5299609375,
+        "normW": 0.30728759765625,
+        "normH": 0.13,
+        "normCx": 0.184893798828125,
+        "normCy": 0.5949609375,
+        "zoom": 1.35,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    }
+  ]
+}

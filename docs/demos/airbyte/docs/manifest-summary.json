@@ -1,0 +1,30 @@
+{
+  "name": "Airbyte — Live Product Tour",
+  "generatedAt": "2026-12-03T04:28:36.687Z",
+  "steps": [
+    {
+      "index": 1,
+      "id": "navigation-bar",
+      "title": "PRODUCT SOLUTIONS RESOURCES CONNECTORS DOCS PRICING S...",
+      "description": "Product Navigation & Key Workflows captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div:nth-of-type(1) > div > div:nth-of-type(1) > nav",
+      "image": "assets/step-01-navigation-bar.png"
+    },
+    {
+      "index": 2,
+      "id": "hero-headline",
+      "title": "Explore key features and workflows with our interacti...",
+      "description": "Core Value Proposition captured directly from live rendered DOM state via DemoCI.",
+      "selector": "body > div:nth-of-type(1) > main > div > section > div > div > div > div:nth-of-type(1) > div:nth-of-type(1) > h1",
+      "image": "assets/step-02-hero-headline.png"
+    },
+    {
+      "index": 3,
+      "id": "feature-panel",
+      "title": "Airtable",
+      "description": "Interactive Feature & Workflow Showcase captured directly from live rendered DOM state via DemoCI.",
+      "selector": "main > div > section > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(1) > a",
+      "image": "assets/step-03-feature-panel.png"
+    }
+  ]
+}
