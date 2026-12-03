@@ -1,0 +1,38 @@
+{
+  "name": "RudderStack — Live Product Tour",
+  "generatedAt": "2026-12-03T04:27:01.327Z",
+  "steps": [
+    {
+      "index": 1,
+      "id": "navigation-bar",
+      "title": "Main",
+      "description": "Product Navigation & Key Workflows captured directly from live rendered DOM state via DemoCI.",
+      "selector": "#header-wrapper > div > div:nth-of-type(2) > nav",
+      "image": "assets/step-01-navigation-bar.png"
+    },
+    {
+      "index": 2,
+      "id": "hero-headline",
+      "title": "See RudderStack in action",
+      "description": "Core Value Proposition captured directly from live rendered DOM state via DemoCI.",
+      "selector": "#main-content > main > div:nth-of-type(1) > section > div > div > div:nth-of-type(3) > h1",
+      "image": "assets/step-02-hero-headline.png"
+    },
+    {
+      "index": 3,
+      "id": "primary-cta",
+      "title": "Manage your Preferences",
+      "description": "Primary Hero Call-to-Action captured directly from live rendered DOM state via DemoCI.",
+      "selector": "#ketch-banner-button-primary",
+      "image": "assets/step-03-primary-cta.png"
+    },
+    {
+      "index": 4,
+      "id": "feature-panel",
+      "title": "Data teams at top companies choose RudderStack Read c...",
+      "description": "Interactive Feature & Workflow Showcase captured directly from live rendered DOM state via DemoCI.",
+      "selector": "#main-content > main > div:nth-of-type(3) > section",
+      "image": "assets/step-04-feature-panel.png"
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "1.0",
+  "generator": "democi@0.2.1",
+  "name": "RudderStack — Live Product Tour",
+  "description": "Auto-captured from https://rudderstack.com/interactive-demo via DemoCI",
+  "generatedAt": "2026-12-03T04:27:01.327Z",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "hideWatermark": false,
+  "cta": {
+    "label": "Wire Into Your CI Free",
+    "url": "https://devansh2396.github.io/democi/",
+    "captureEmail": false,
+    "webhookUrl": null
+  },
+  "steps": [
+    {
+      "index": 1,
+      "id": "navigation-bar",
+      "title": "Main",
+      "description": "Product Navigation & Key Workflows captured directly from live rendered DOM state via DemoCI.",
+      "selector": "#header-wrapper > div > div:nth-of-type(2) > nav",
+      "action": "observe",
+      "url": "https://www.rudderstack.com/interactive-demo/",
+      "screenshot": "assets/step-01-navigation-bar.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 0,
+        "y": 44,
+        "width": 1280,
+        "height": 72,
+        "cx": 640,
+        "cy": 80,
+        "normX": 0,
+        "normY": 0.055,
+        "normW": 1,
+        "normH": 0.09,
+        "normCx": 0.5,
+        "normCy": 0.1,
+        "zoom": 1.3,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 2,
+      "id": "hero-headline",
+      "title": "See RudderStack in action",
+      "description": "Core Value Proposition captured directly from live rendered DOM state via DemoCI.",
+      "selector": "#main-content > main > div:nth-of-type(1) > section > div > div > div:nth-of-type(3) > h1",
+      "action": "observe",
+      "url": "https://www.rudderstack.com/interactive-demo/",
+      "screenshot": "assets/step-02-hero-headline.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 269.22,
+        "y": 290,
+        "width": 741.55,
+        "height": 72,
+        "cx": 639.99,
+        "cy": 326,
+        "normX": 0.2103271484375,
+        "normY": 0.3625,
+        "normW": 0.57933349609375,
+        "normH": 0.09,
+        "normCx": 0.499993896484375,
+        "normCy": 0.4075,
+        "zoom": 1.32,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 3,
+      "id": "primary-cta",
+      "title": "Manage your Preferences",
+      "description": "Primary Hero Call-to-Action captured directly from live rendered DOM state via DemoCI.",
+      "selector": "#ketch-banner-button-primary",
+      "action": "observe",
+      "url": "https://www.rudderstack.com/interactive-demo/",
+      "screenshot": "assets/step-03-primary-cta.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 24,
+        "y": 697.03,
+        "width": 288,
+        "height": 40,
+        "cx": 168,
+        "cy": 717.03,
+        "normX": 0.01875,
+        "normY": 0.8712890625,
+        "normW": 0.225,
+        "normH": 0.05,
+        "normCx": 0.13125,
+        "normCy": 0.8962890625,
+        "zoom": 1.55,
+        "placement": "top",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 4,
+      "id": "feature-panel",
+      "title": "Data teams at top companies choose RudderStack Read c...",
+      "description": "Interactive Feature & Workflow Showcase captured directly from live rendered DOM state via DemoCI.",
+      "selector": "#main-content > main > div:nth-of-type(3) > section",
+      "action": "observe",
+      "url": "https://www.rudderstack.com/interactive-demo/",
+      "screenshot": "assets/step-04-feature-panel.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 0,
+        "y": 246.11,
+        "width": 1280,
+        "height": 307,
+        "cx": 640,
+        "cy": 399.61,
+        "normX": 0,
+        "normY": 0.30763671875,
+        "normW": 1,
+        "normH": 0.38375,
+        "normCx": 0.5,
+        "normCy": 0.49951171875,
+        "zoom": 1.35,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    }
+  ]
+}
