@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "1.0",
+  "generator": "democi@0.2.1",
+  "name": "Hyperproof — Live Product Tour",
+  "description": "Auto-captured from https://hyperproof.io/ via DemoCI",
+  "generatedAt": "2026-12-03T04:29:57.808Z",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "hideWatermark": false,
+  "cta": {
+    "label": "Wire Into Your CI Free",
+    "url": "https://devansh2396.github.io/democi/",
+    "captureEmail": false,
+    "webhookUrl": null
+  },
+  "steps": [
+    {
+      "index": 1,
+      "id": "navigation-bar",
+      "title": "Platform Solutions Customers Partners Learn Company L...",
+      "description": "Product Navigation & Key Workflows captured directly from live rendered DOM state via DemoCI.",
+      "selector": "#masthead",
+      "action": "observe",
+      "url": "https://hyperproof.io/",
+      "screenshot": "assets/step-01-navigation-bar.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 90,
+        "cx": 640,
+        "cy": 45,
+        "normX": 0,
+        "normY": 0,
+        "normW": 1,
+        "normH": 0.1125,
+        "normCx": 0.5,
+        "normCy": 0.05625,
+        "zoom": 1.3,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 2,
+      "id": "hero-headline",
+      "title": "The GRC Platform That Gets Work Done",
+      "description": "Core Value Proposition captured directly from live rendered DOM state via DemoCI.",
+      "selector": "#post-3240 > div > div > div:nth-of-type(1) > div > div:nth-of-type(1) > div > h1",
+      "action": "observe",
+      "url": "https://hyperproof.io/",
+      "screenshot": "assets/step-02-hero-headline.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 16,
+        "y": 170,
+        "width": 580,
+        "height": 132,
+        "cx": 306,
+        "cy": 236,
+        "normX": 0.0125,
+        "normY": 0.2125,
+        "normW": 0.453125,
+        "normH": 0.165,
+        "normCx": 0.2390625,
+        "normCy": 0.295,
+        "zoom": 1.32,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 3,
+      "id": "primary-cta",
+      "title": "See it in action",
+      "description": "Primary Hero Call-to-Action captured directly from live rendered DOM state via DemoCI.",
+      "selector": "#post-3240 > div > div > div:nth-of-type(1) > div > div:nth-of-type(1) > div > div > a",
+      "action": "observe",
+      "url": "https://hyperproof.io/",
+      "screenshot": "assets/step-03-primary-cta.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 16,
+        "y": 318,
+        "width": 200.13,
+        "height": 43.17,
+        "cx": 116.06,
+        "cy": 339.59,
+        "normX": 0.0125,
+        "normY": 0.3975,
+        "normW": 0.15634765625,
+        "normH": 0.05396484375,
+        "normCx": 0.090673828125,
+        "normCy": 0.424482421875,
+        "zoom": 1.55,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    },
+    {
+      "index": 4,
+      "id": "feature-panel",
+      "title": "Compliance Establish continuous compliance at scale. ...",
+      "description": "Interactive Feature & Workflow Showcase captured directly from live rendered DOM state via DemoCI.",
+      "selector": "div > div > div:nth-of-type(4) > div > div > div > div > div > div > div:nth-of-type(2)",
+      "action": "observe",
+      "url": "https://hyperproof.io/",
+      "screenshot": "assets/step-04-feature-panel.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "box": {
+        "x": 355.83,
+        "y": 173.69,
+        "width": 876.17,
+        "height": 452.05,
+        "cx": 793.91,
+        "cy": 399.71,
+        "normX": 0.27799072265625,
+        "normY": 0.217109375,
+        "normW": 0.68450927734375,
+        "normH": 0.56505859375,
+        "normCx": 0.620245361328125,
+        "normCy": 0.499638671875,
+        "zoom": 1.35,
+        "placement": "bottom",
+        "hasTargetBox": true
+      }
+    }
+  ]
+}
