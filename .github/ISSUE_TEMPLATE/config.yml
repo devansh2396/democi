@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "Interactive Live Sandbox (Try Zero-Signup)"
+    url: "https://democi.vespori.com/sandbox"
+    about: "Test DemoCI spotlight tours, DOM clamping, and YAML config live in your browser."
+  - name: "Docs & Playwright CI Guides"
+    url: "https://democi.vespori.com/docs"
+    about: "Setup guides for GitHub Actions, OAuth storageState, Mintlify, and Docusaurus."

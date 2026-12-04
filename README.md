@@ -1,8 +1,8 @@
 # DemoCI — Demo-as-Code
 
-**Live Interactive Playground & 6-Step Tour:** https://democi-web.vercel.app/ · **Interactive Sandbox:** https://democi-web.vercel.app/sandbox  
+**Live App & Interactive Playground:** https://democi.vespori.com/ · **Zero-Signup Sandbox:** https://democi.vespori.com/sandbox  
 **GitHub Pages 9-App Showcase:** https://devansh2396.github.io/democi/ · **14s Flagship Demo Video:** https://youtube.com/shorts/wRoSwgQ1w7c  
-**Request a Free Custom Tour + MP4 for Your App:** [Open a 10-second Request](https://github.com/devansh2396/democi/issues/new?title=Free+DemoCI+Tour+Request&body=App+URL%3A+%0AFlow+to+capture%3A+)
+**Request a Free Custom Tour + MP4 for Your App:** [Open a 10-second Request](https://github.com/devansh2396/democi/issues/new?template=free-custom-demo.yml)
 
 ![DemoCI auto-zoom walkthrough preview](docs/assets/democi-preview.gif)
 
