@@ -1,6 +1,7 @@
 # DemoCI — Demo-as-Code
 
-**Live Playground & 14-Day Free Trial:** https://democi-web.vercel.app/ · [GitHub Pages Mirror](https://devansh2396.github.io/democi/)  
+**Live Interactive Playground & 6-Step Tour:** https://democi-web.vercel.app/ · **Interactive Sandbox:** https://democi-web.vercel.app/sandbox  
+**GitHub Pages 9-App Showcase:** https://devansh2396.github.io/democi/ · **14s Flagship Demo Video:** https://youtube.com/shorts/wRoSwgQ1w7c  
 **Request a Free Custom Tour + MP4 for Your App:** [Open a 10-second Request](https://github.com/devansh2396/democi/issues/new?title=Free+DemoCI+Tour+Request&body=App+URL%3A+%0AFlow+to+capture%3A+)
 
 ![DemoCI auto-zoom walkthrough preview](docs/assets/democi-preview.gif)
@@ -34,7 +35,7 @@ npx democi run democi.yml --out ./democi-out
 ## GitHub Action (Auto-Update Demos on Every Push)
 
 ```yaml
-- uses: devansh2396/democi@v0.2.0
+- uses: devansh2396/democi@v0.2.1
   with:
     spec: democi.yml
     out-dir: public/demo
@@ -91,13 +92,13 @@ test('onboarding tour', async ({ page }) => {
 
 ---
 
-## Founding Pricing & 14-Day Free Trial
+## Founding Pricing & Self-Serve Checkout
 
 - **MIT Open-Source CLI & Self-Hosted Export:** `$0` forever (`tour/`, `video/`, `docs/` belong to you with zero lock-in).
-- **Founding Pro (`$19/mo`, normally `$38/mo` with `FOUNDING50`):** Remove `"Built with DemoCI"` watermark, hosted analytics, `500` managed CI runs/mo, MP4 + GIF pipelines.
-- **Founding Team (`$49/mo`, normally `$98/mo` with `FOUNDING50`):** **Unlimited team seats**, PII selector masking, PR visual-diff reviews, custom webhooks, zero Navattic/Storylane seat tax.
+- **Pro (`$19/mo` or `$190/yr` with `FOUNDING50`, reg `$38/mo` / `$380/yr`):** `14-day` free trial (`$0` today), remove `"Built with DemoCI"` watermark, hosted analytics, `500` managed CI runs/mo, MP4 + GIF pipelines.
+- **Team Unlimited Seats (`$49/mo` or `$490/yr` with `FOUNDING50`, reg `$98/mo` / `$980/yr`):** `14-day` free trial (`$0` today), **unlimited team seats**, free DFY 1st tour migration PR, PII selector masking, PR visual-diff reviews, custom webhooks, zero Navattic/Storylane seat tax.
 
-Every paid plan includes a **14-day free trial (`$0` today)**, a **Free Done-For-You 1st Tour Migration PR**, and a **30-day unconditional refund guarantee** via Paddle Merchant of Record:
-- **Start 14-Day Free Trial / Card Checkout (Code `FOUNDING50`):** https://democi-web.vercel.app/#pricing
-- [Request a free 60-second sample or CI PR](https://democi-web.vercel.app/#pilot) · [GitHub Issue Intake](https://github.com/devansh2396/democi/issues/new?title=Free+DemoCI+Tour+Request&body=App+URL%3A+%0AFlow+to+capture%3A+)
+All paid plans include a **30-day unconditional refund guarantee** via Paddle Merchant of Record (`https://democi-web.vercel.app/#pricing`), or request a free 60-second custom sample:
+- **Self-Serve Card & Apple Pay Checkout (Code `FOUNDING50`):** https://democi-web.vercel.app/#pricing
+- [Request a free 60-second sample on GitHub](https://github.com/devansh2396/democi/issues/new?title=Free+DemoCI+Tour+Request&body=App+URL%3A+%0AFlow+to+capture%3A+)
 - Email: `futurewealth.ailab@gmail.com`
