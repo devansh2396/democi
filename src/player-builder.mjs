@@ -138,8 +138,11 @@ function buildPlayerHtml(manifest) {
       z-index: 20;
     }
     .brand-group { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .dots { display: flex; gap: 6px; }
+    .dots { display: flex; gap: 6px; flex-shrink: 0; }
     .dot { width: 9px; height: 9px; border-radius: 999px; background: rgba(148,163,184,0.35); }
+    .dot.r { background: #ef4444; opacity: 0.78; }
+    .dot.y { background: #f59e0b; opacity: 0.78; }
+    .dot.g { background: #10b981; opacity: 0.82; }
     .tour-title {
       font-size: 13px;
       font-weight: 600;
@@ -148,6 +151,24 @@ function buildPlayerHtml(manifest) {
       text-overflow: ellipsis;
       color: var(--text);
     }
+    .url-bar {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #a1a1aa;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 999px;
+      padding: 3px 10px;
+      max-width: 240px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (min-width: 720px) { .url-bar { display: inline-flex; } }
+    .url-lock { width: 6px; height: 6px; border-radius: 999px; background: var(--accent); flex-shrink: 0; }
     .top-actions { display: flex; align-items: center; gap: 8px; }
     .pill-counter {
       font-size: 12px;
@@ -234,6 +255,35 @@ function buildPlayerHtml(manifest) {
       0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); transform: scale(1); }
       70% { box-shadow: 0 0 0 14px rgba(16, 185, 129, 0); transform: scale(1.08); }
       100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); transform: scale(1); }
+    }
+    .demo-cursor {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      margin-left: -4px;
+      margin-top: -3px;
+      pointer-events: none;
+      z-index: 9;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.65));
+      transition: left 620ms cubic-bezier(0.22, 1, 0.36, 1), top 620ms cubic-bezier(0.22, 1, 0.36, 1), transform 140ms ease;
+    }
+    .demo-cursor.clicking { transform: scale(0.84); }
+    .cursor-ripple {
+      position: absolute;
+      width: 32px;
+      height: 32px;
+      margin-left: -16px;
+      margin-top: -16px;
+      border-radius: 999px;
+      border: 2px solid #34d399;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 8;
+    }
+    .cursor-ripple.animate { animation: democi-ripple 650ms cubic-bezier(0.22, 1, 0.36, 1) 260ms 1; }
+    @keyframes democi-ripple {
+      0% { transform: scale(0.35); opacity: 0.9; }
+      100% { transform: scale(1.65); opacity: 0; }
     }
     .tooltip-card {
       position: absolute;
@@ -357,11 +407,13 @@ function buildPlayerHtml(manifest) {
   <div class="player-shell" id="democi-root">
     <div class="topbar">
       <div class="brand-group">
-        <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
         <div class="tour-title" id="tour-title">Interactive Product Tour</div>
+        <div class="url-bar" id="url-bar" aria-hidden="true"><span class="url-lock"></span><span id="url-bar-text">app</span></div>
       </div>
       <div class="top-actions">
         <span class="pill-counter" id="step-counter">1 / 1</span>
+        <button class="icon-btn" id="btn-autoplay" type="button">Auto Play</button>
         <button class="icon-btn" id="btn-zoom-toggle" type="button">Reset Zoom</button>
         <button class="icon-btn" id="btn-fullscreen" type="button">Fullscreen</button>
       </div>
@@ -373,6 +425,10 @@ function buildPlayerHtml(manifest) {
           <img class="stage-img" id="stage-img" alt="Product walkthrough step" />
           <div class="spotlight" id="spotlight"></div>
           <button class="hotspot" id="hotspot" type="button" aria-label="Advance walkthrough step"></button>
+          <div class="cursor-ripple" id="cursor-ripple"></div>
+          <svg class="demo-cursor" id="demo-cursor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4.5 2.5L19.5 11.2L12.7 13.4L10.3 20.2L4.5 2.5Z" fill="#ffffff" stroke="#09090b" stroke-width="1.6" stroke-linejoin="round" />
+          </svg>
         </div>
 
         <div class="tooltip-card" id="tooltip-card">
@@ -414,13 +470,18 @@ function buildPlayerHtml(manifest) {
       var steps = manifest.steps || [];
       var idx = 0;
       var zoomEnabled = true;
+      var autoTimer = null;
 
       var titleEl = document.getElementById('tour-title');
+      var urlBarEl = document.getElementById('url-bar');
+      var urlBarTextEl = document.getElementById('url-bar-text');
       var counterEl = document.getElementById('step-counter');
       var canvasEl = document.getElementById('stage-canvas');
       var imgEl = document.getElementById('stage-img');
       var spotEl = document.getElementById('spotlight');
       var hotspotEl = document.getElementById('hotspot');
+      var cursorEl = document.getElementById('demo-cursor');
+      var rippleEl = document.getElementById('cursor-ripple');
       var cardEl = document.getElementById('tooltip-card');
       var kickerEl = document.getElementById('tooltip-kicker');
       var cardTitleEl = document.getElementById('tooltip-title');
@@ -428,6 +489,7 @@ function buildPlayerHtml(manifest) {
       var prevBtn = document.getElementById('btn-prev');
       var nextBtn = document.getElementById('btn-next');
       var dotsEl = document.getElementById('step-dots');
+      var autoBtn = document.getElementById('btn-autoplay');
       var zoomBtn = document.getElementById('btn-zoom-toggle');
       var fsBtn = document.getElementById('btn-fullscreen');
       var watermarkEl = document.getElementById('democi-watermark');
@@ -445,6 +507,43 @@ function buildPlayerHtml(manifest) {
       }
 
       function clamp(v, lo, hi) { return Math.min(Math.max(v, lo), hi); }
+
+      function formatDisplayUrl(raw) {
+        if (!raw) return 'app.pulsemetrics.dev';
+        try {
+          var u = new URL(raw);
+          var isLocal = u.hostname === '127.0.0.1' || u.hostname === 'localhost';
+          var host = isLocal ? 'app.pulsemetrics.dev' : u.hostname;
+          var p = u.pathname === '/' ? '' : u.pathname;
+          return host + p;
+        } catch {
+          return 'app.pulsemetrics.dev';
+        }
+      }
+
+      function stopAutoPlay() {
+        if (autoTimer) {
+          clearInterval(autoTimer);
+          autoTimer = null;
+        }
+        if (autoBtn) autoBtn.textContent = 'Auto Play';
+      }
+
+      function toggleAutoPlay() {
+        if (autoTimer) {
+          stopAutoPlay();
+          return;
+        }
+        if (autoBtn) autoBtn.textContent = 'Pause';
+        autoTimer = setInterval(function () {
+          if (idx < steps.length - 1) {
+            idx += 1;
+            renderStep();
+          } else {
+            stopAutoPlay();
+          }
+        }, 2600);
+      }
 
       function renderDots() {
         dotsEl.textContent = '';
@@ -466,6 +565,9 @@ function buildPlayerHtml(manifest) {
         if (!steps.length) return;
         var s = steps[idx];
         var box = s.box || {};
+        if (urlBarEl && urlBarTextEl) {
+          urlBarTextEl.textContent = formatDisplayUrl(s.url);
+        }
         counterEl.textContent = (idx + 1) + ' / ' + steps.length;
         kickerEl.textContent = 'Step ' + (idx + 1) + ' of ' + steps.length;
         cardTitleEl.textContent = s.title || ('Step ' + (idx + 1));
@@ -490,9 +592,24 @@ function buildPlayerHtml(manifest) {
           hotspotEl.style.display = 'block';
           hotspotEl.style.left = (ncx * 100) + '%';
           hotspotEl.style.top = (ncy * 100) + '%';
+          if (cursorEl && rippleEl) {
+            cursorEl.style.display = 'block';
+            cursorEl.style.left = (ncx * 100) + '%';
+            cursorEl.style.top = (ncy * 100) + '%';
+            rippleEl.style.display = 'block';
+            rippleEl.style.left = (ncx * 100) + '%';
+            rippleEl.style.top = (ncy * 100) + '%';
+            rippleEl.classList.remove('animate');
+            void rippleEl.offsetWidth;
+            rippleEl.classList.add('animate');
+            cursorEl.classList.add('clicking');
+            setTimeout(function () { cursorEl.classList.remove('clicking'); }, 220);
+          }
         } else {
           spotEl.style.display = 'none';
           hotspotEl.style.display = 'none';
+          if (cursorEl) cursorEl.style.display = 'none';
+          if (rippleEl) rippleEl.style.display = 'none';
         }
 
         var scale = zoomEnabled && box.hasTargetBox ? clamp(box.zoom || 1.35, 1, 2.2) : 1;
@@ -539,10 +656,12 @@ function buildPlayerHtml(manifest) {
       }
 
       prevBtn.addEventListener('click', function () {
+        stopAutoPlay();
         if (idx > 0) { idx -= 1; renderStep(); }
       });
-      nextBtn.addEventListener('click', nextStep);
-      hotspotEl.addEventListener('click', nextStep);
+      nextBtn.addEventListener('click', function () { stopAutoPlay(); nextStep(); });
+      hotspotEl.addEventListener('click', function () { stopAutoPlay(); nextStep(); });
+      if (autoBtn) autoBtn.addEventListener('click', toggleAutoPlay);
       zoomBtn.addEventListener('click', function () {
         zoomEnabled = !zoomEnabled;
         renderStep();
@@ -555,6 +674,7 @@ function buildPlayerHtml(manifest) {
         }
       });
       ctaReplay.addEventListener('click', function () {
+        stopAutoPlay();
         ctaModal.classList.remove('open');
         idx = 0;
         renderStep();
@@ -572,9 +692,13 @@ function buildPlayerHtml(manifest) {
         }
       });
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowRight') nextStep();
-        if (e.key === 'ArrowLeft' && idx > 0) { idx -= 1; renderStep(); }
-        if (e.key === 'Escape') { ctaModal.classList.remove('open'); }
+        if (e.key === 'ArrowRight') { stopAutoPlay(); nextStep(); }
+        if (e.key === 'ArrowLeft' && idx > 0) { stopAutoPlay(); idx -= 1; renderStep(); }
+        if (e.key === ' ' && document.activeElement && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          toggleAutoPlay();
+        }
+        if (e.key === 'Escape') { stopAutoPlay(); ctaModal.classList.remove('open'); }
       });
 
       renderStep();

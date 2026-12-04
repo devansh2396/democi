@@ -28,12 +28,13 @@ export async function findFfmpegBinary() {
 }
 
 /**
- * Build deterministic FFmpeg filter expression animating smooth zoom & pan into target bounding box.
+ * Build deterministic FFmpeg filter expression animating smooth cubic ease-out zoom & pan into target bounding box,
+ * framed inside a dark Screen-Studio-style obsidian viewport backdrop.
  */
 export function buildStepZoomFilter(step, stepIndex, totalSteps, outWidth = 1280, outHeight = 800, fps = 30, holdSeconds = 2.6) {
   const frames = Math.max(30, Math.round(fps * holdSeconds));
-  const holdFrames = Math.max(8, Math.round(fps * 0.45));
-  const rampFrames = Math.max(12, Math.round(fps * 0.85));
+  const holdFrames = Math.max(8, Math.round(fps * 0.4));
+  const rampFrames = Math.max(12, Math.round(fps * 0.9));
   const endRamp = holdFrames + rampFrames;
 
   const box = step.box || {};
@@ -41,18 +42,31 @@ export function buildStepZoomFilter(step, stepIndex, totalSteps, outWidth = 1280
   const nx = Number.isFinite(box.normCx) ? box.normCx : 0.5;
   const ny = Number.isFinite(box.normCy) ? box.normCy : 0.5;
 
-  const zoomExpr = `if(lt(on\\,${holdFrames})\\,1\\,if(lt(on\\,${endRamp})\\,1+(${(targetZoom - 1).toFixed(4)})*(on-${holdFrames})/${rampFrames}\\,${targetZoom.toFixed(4)}))`;
+  // Cubic ease-out: 1 - (1 - t)^3 during ramp phase for smooth Studio-grade motion
+  const tExpr = `((on-${holdFrames})/${rampFrames})`;
+  const easeExpr = `(1-pow(1-${tExpr}\\,3))`;
+  const zoomExpr = `if(lt(on\\,${holdFrames})\\,1\\,if(lt(on\\,${endRamp})\\,1+(${(targetZoom - 1).toFixed(4)})*${easeExpr}\\,${targetZoom.toFixed(4)}))`;
   const xExpr = `max(0\\,min(iw-iw/zoom\\,${nx.toFixed(4)}*iw-iw/(2*zoom)))`;
   const yExpr = `max(0\\,min(ih-ih/zoom\\,${ny.toFixed(4)}*ih-ih/(2*zoom)))`;
   const progressRatio = ((stepIndex + 1) / Math.max(1, totalSteps)).toFixed(4);
 
-  return [
+  const innerW = outWidth >= 800 ? outWidth - 36 : outWidth;
+  const innerH = outHeight >= 500 ? outHeight - 28 : outHeight;
+  const padX = Math.floor((outWidth - innerW) / 2);
+  const padY = Math.floor((outHeight - innerH) / 2);
+
+  const filters = [
     `scale=${outWidth * 2}:${outHeight * 2}:force_original_aspect_ratio=increase`,
     `crop=${outWidth * 2}:${outHeight * 2}`,
-    `zoompan=z='${zoomExpr}':x='${xExpr}':y='${yExpr}':d=${frames}:s=${outWidth}x${outHeight}:fps=${fps}`,
-    `drawbox=x=0:y=ih-5:w=iw*${progressRatio}:h=5:color=0x10B981@0.95:t=fill`,
-    'format=yuv420p',
-  ].join(',');
+    `zoompan=z='${zoomExpr}':x='${xExpr}':y='${yExpr}':d=${frames}:s=${innerW}x${innerH}:fps=${fps}`,
+  ];
+  if (padX > 0 || padY > 0) {
+    filters.push(`pad=${outWidth}:${outHeight}:${padX}:${padY}:color=0x09090b`);
+    filters.push(`drawbox=x=${Math.max(0, padX - 1)}:y=${Math.max(0, padY - 1)}:w=${innerW + 2}:h=${innerH + 2}:color=0x27272a@0.95:t=1`);
+  }
+  filters.push(`drawbox=x=0:y=ih-5:w=iw*${progressRatio}:h=5:color=0x10B981@0.95:t=fill`);
+  filters.push('setsar=1', 'format=yuv420p');
+  return filters.join(',');
 }
 
 /**
@@ -107,9 +121,19 @@ export async function buildAutoZoomVideo(manifest, outDir) {
       for (const cp of clipPaths) {
         concatArgs.push('-i', cp);
       }
-      const streams = clipPaths.map((_, idx) => `[${idx}:v]`).join('');
+      const clipSeconds = Math.max(30, Math.round(30 * 2.6)) / 30;
+      const fadeDuration = 0.3;
+      const chain = [];
+      let prevLabel = '[0:v]';
+      for (let i = 1; i < clipPaths.length; i += 1) {
+        const outLabel = i === clipPaths.length - 1 ? '[vxf]' : `[xf${i}]`;
+        const offset = (i * (clipSeconds - fadeDuration)).toFixed(2);
+        chain.push(`${prevLabel}[${i}:v]xfade=transition=fade:duration=${fadeDuration.toFixed(2)}:offset=${offset}${outLabel}`);
+        prevLabel = outLabel;
+      }
+      chain.push(`${prevLabel}format=yuv420p[v]`);
       concatArgs.push(
-        '-filter_complex', `${streams}concat=n=${clipPaths.length}:v=1:a=0,format=yuv420p[v]`,
+        '-filter_complex', chain.join(';'),
         '-map', '[v]',
         '-c:v', 'libx264',
         '-preset', 'veryfast',

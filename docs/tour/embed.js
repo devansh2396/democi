@@ -19,7 +19,7 @@
 
   var iframe = document.createElement('iframe');
   iframe.src = src;
-  iframe.title = "DemoCI Live Studio Walkthrough";
+  iframe.title = "PulseMetrics Cloud — Billing Recovery Walkthrough";
   iframe.loading = 'lazy';
   iframe.allow = 'fullscreen';
   iframe.style.width = '100%';

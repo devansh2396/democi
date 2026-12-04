@@ -1,30 +1,54 @@
 {
-  "name": "DemoCI Live Studio Walkthrough",
-  "generatedAt": "2026-11-28T09:47:26.096Z",
+  "name": "PulseMetrics Cloud — Billing Recovery Walkthrough",
+  "generatedAt": "2026-12-04T05:17:45.381Z",
   "steps": [
     {
       "index": 1,
-      "id": "switch-pricing-tpl",
-      "title": "Select any SaaS workflow template",
-      "description": "Pick a starter workflow or edit CSS selectors and callout copy with zero login required.",
-      "selector": "[data-testid=\"tpl-pricing\"]",
-      "image": "assets/step-01-switch-pricing-tpl.png"
+      "id": "workspace-kpis",
+      "title": "Live Revenue & Overdue Pipeline",
+      "description": "DemoCI captures real inside-the-app SaaS states on every merge while redacting customer emails and signing secrets pre-capture.",
+      "selector": "[data-testid=\"kpi-strip\"]",
+      "image": "assets/step-01-workspace-kpis.png"
     },
     {
       "index": 2,
-      "id": "inspect-github-action",
-      "title": "Generate YAML, Playwright SDK & GitHub Action",
-      "description": "Every push re-runs capture in CI so interactive tours, MP4 zoom videos, and Markdown docs never rot.",
-      "selector": "[data-testid=\"out-action\"]",
-      "image": "assets/step-02-inspect-github-action.png"
+      "id": "filter-overdue",
+      "title": "Filter Overdue Enterprise Accounts",
+      "description": "Click interactive controls right inside your live staging UI to focus walkthroughs on high-urgency workflows.",
+      "selector": "[data-testid=\"filter-overdue\"]",
+      "image": "assets/step-02-filter-overdue.png"
     },
     {
       "index": 3,
-      "id": "compare-team-pricing",
-      "title": "Unlimited Team seats without Navattic pricing shock",
-      "description": "Self-hostable static bundles, PII selector masking, and transparent flat tiers starting at $24.50/mo Founding.",
-      "selector": "[data-testid=\"plan-card-team\"]",
-      "image": "assets/step-03-compare-team-pricing.png"
+      "id": "pii-masking-table",
+      "title": "Automatic Pre-Capture PII Redaction",
+      "description": "Sensitive selectors (.customer-email, .api-secret) are masked inside Playwright before PNG or MP4 frames ever hit disk.",
+      "selector": "[data-testid=\"invoice-table\"]",
+      "image": "assets/step-03-pii-masking-table.png"
+    },
+    {
+      "index": 4,
+      "id": "open-rule-modal",
+      "title": "Launch Billing Recovery Rule Builder",
+      "description": "Spotlight buttons and advance real application modals cleanly via DOM bounding boxes anchored to Playwright locators.",
+      "selector": "[data-testid=\"btn-new-rule\"]",
+      "image": "assets/step-04-open-rule-modal.png"
+    },
+    {
+      "index": 5,
+      "id": "fill-rule-name",
+      "title": "Configure Enterprise Dunning Rule",
+      "description": "Automatically fill realistic workflow inputs inside modals and record updated state transitions deterministically in CI.",
+      "selector": "[data-testid=\"input-rule-name\"]",
+      "image": "assets/step-05-fill-rule-name.png"
+    },
+    {
+      "index": 6,
+      "id": "activate-rule-toast",
+      "title": "Activate Rule & Confirm Live State",
+      "description": "Trigger form submission, close modals automatically, and capture final production confirmation badges with smooth cubic zoom.",
+      "selector": "[data-testid=\"btn-save-rule\"]",
+      "image": "assets/step-06-activate-rule-toast.png"
     }
   ]
 }

@@ -1,37 +1,64 @@
-# DemoCI Live Studio Walkthrough
+# PulseMetrics Cloud — Billing Recovery Walkthrough
 
-Real dogfooded DemoCI capture exercising the interactive playground, generated YAML/Action view, and pricing tiers.
+6-step inside-the-app SaaS workflow compiled directly from Playwright + DemoCI in CI, featuring automatic PII & API key masking, modal automation, and cubic-eased video zooms.
 
-> Auto-generated from Playwright UI state via `DemoCI` on `2026-11-28T09:47:26.096Z`.
+> Auto-generated from Playwright UI state via `DemoCI` on `2026-12-04T05:17:45.381Z`.
 
 ## Quick Navigation
 
-1. [Select any SaaS workflow template](#step-1-switch-pricing-tpl)
-2. [Generate YAML, Playwright SDK & GitHub Action](#step-2-inspect-github-action)
-3. [Unlimited Team seats without Navattic pricing shock](#step-3-compare-team-pricing)
+1. [Live Revenue & Overdue Pipeline](#step-1-workspace-kpis)
+2. [Filter Overdue Enterprise Accounts](#step-2-filter-overdue)
+3. [Automatic Pre-Capture PII Redaction](#step-3-pii-masking-table)
+4. [Launch Billing Recovery Rule Builder](#step-4-open-rule-modal)
+5. [Configure Enterprise Dunning Rule](#step-5-fill-rule-name)
+6. [Activate Rule & Confirm Live State](#step-6-activate-rule-toast)
 
 ---
 
-### Step 1: Select any SaaS workflow template {#step-1-switch-pricing-tpl}
+### Step 1: Live Revenue & Overdue Pipeline {#step-1-workspace-kpis}
 
-Pick a starter workflow or edit CSS selectors and callout copy with zero login required.
+DemoCI captures real inside-the-app SaaS states on every merge while redacting customer emails and signing secrets pre-capture.
 
-- **Target UI Selector:** `[data-testid="tpl-pricing"]`
+- **Target UI Selector:** `[data-testid="kpi-strip"]`
 
-![Select any SaaS workflow template](assets/step-01-switch-pricing-tpl.png)
+![Live Revenue & Overdue Pipeline](assets/step-01-workspace-kpis.png)
 
-### Step 2: Generate YAML, Playwright SDK & GitHub Action {#step-2-inspect-github-action}
+### Step 2: Filter Overdue Enterprise Accounts {#step-2-filter-overdue}
 
-Every push re-runs capture in CI so interactive tours, MP4 zoom videos, and Markdown docs never rot.
+Click interactive controls right inside your live staging UI to focus walkthroughs on high-urgency workflows.
 
-- **Target UI Selector:** `[data-testid="out-action"]`
+- **Target UI Selector:** `[data-testid="filter-overdue"]`
 
-![Generate YAML, Playwright SDK & GitHub Action](assets/step-02-inspect-github-action.png)
+![Filter Overdue Enterprise Accounts](assets/step-02-filter-overdue.png)
 
-### Step 3: Unlimited Team seats without Navattic pricing shock {#step-3-compare-team-pricing}
+### Step 3: Automatic Pre-Capture PII Redaction {#step-3-pii-masking-table}
 
-Self-hostable static bundles, PII selector masking, and transparent flat tiers starting at $24.50/mo Founding.
+Sensitive selectors (.customer-email, .api-secret) are masked inside Playwright before PNG or MP4 frames ever hit disk.
 
-- **Target UI Selector:** `[data-testid="plan-card-team"]`
+- **Target UI Selector:** `[data-testid="invoice-table"]`
 
-![Unlimited Team seats without Navattic pricing shock](assets/step-03-compare-team-pricing.png)
+![Automatic Pre-Capture PII Redaction](assets/step-03-pii-masking-table.png)
+
+### Step 4: Launch Billing Recovery Rule Builder {#step-4-open-rule-modal}
+
+Spotlight buttons and advance real application modals cleanly via DOM bounding boxes anchored to Playwright locators.
+
+- **Target UI Selector:** `[data-testid="btn-new-rule"]`
+
+![Launch Billing Recovery Rule Builder](assets/step-04-open-rule-modal.png)
+
+### Step 5: Configure Enterprise Dunning Rule {#step-5-fill-rule-name}
+
+Automatically fill realistic workflow inputs inside modals and record updated state transitions deterministically in CI.
+
+- **Target UI Selector:** `[data-testid="input-rule-name"]`
+
+![Configure Enterprise Dunning Rule](assets/step-05-fill-rule-name.png)
+
+### Step 6: Activate Rule & Confirm Live State {#step-6-activate-rule-toast}
+
+Trigger form submission, close modals automatically, and capture final production confirmation badges with smooth cubic zoom.
+
+- **Target UI Selector:** `[data-testid="btn-save-rule"]`
+
+![Activate Rule & Confirm Live State](assets/step-06-activate-rule-toast.png)
